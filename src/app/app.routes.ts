@@ -17,4 +17,8 @@ export const routes: Routes = [
     path: 'search',
     loadComponent: () => import('./components/search/search.page').then((m) => m.SearchPage),
   },
+  {
+    path: 'sidenav',
+    loadComponent: () => import('./components/sidenav/sidenav.page').then((m) => m.SidenavPage),
+  },
 ];
