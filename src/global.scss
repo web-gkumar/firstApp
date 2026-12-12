@@ -35,3 +35,26 @@
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
 @import '@ionic/angular/css/palettes/dark.system.css';
+
+
+
+ion-item {
+  --border-width: 0;
+  --inner-border-width: 0;
+  --border-style: none;
+  --inner-border-style: none;
+}
+
+.listTitle {font-size:16px;font-weight:bold;display:block;margin-bottom:20px;}
+
+.buyer {
+    .available {color:green !important;background:#e6ffe6;padding:5px 10px;border-radius:5px;font-size:13px !important;}
+    .username {font-size:13px !important;color:#666 !important;margin-bottom:5px;}
+    .quntity {font-size:13px !important;color:green !important;font-weight:500;margin-bottom:15px;}
+}
+
+.seller {
+    .available {color:red !important;background:#ffe6e6;padding:5px 10px;border-radius:5px;font-size:13px !important;}
+    .username {font-size:13px !important;color:#666 !important;margin-bottom:5px;}
+    .quntity {font-size:13px !important;color:red !important;font-weight:500;margin-bottom:15px;}
+}
