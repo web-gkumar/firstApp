@@ -1,24 +1,19 @@
 import type { Routes } from '@angular/router';
 
 export const routes: Routes = [
+  { path: '', loadChildren: () => import('./tabs/tabs.routes').then((m) => m.routes) },
+  { path: 'search', loadComponent: () => import('./components/search/search.page').then((m) => m.SearchPage) },
+  { path: 'sidenav', loadComponent: () => import('./components/sidenav/sidenav.page').then((m) => m.SidenavPage) },
   {
-    path: '',
-    loadChildren: () => import('./tabs/tabs.routes').then((m) => m.routes),
+    path: 'productlist',
+    loadComponent: () => import('./components/productlist/productlist.page').then((m) => m.ProductlistPage),
   },
   {
-    path: 'header',
-    loadComponent: () => import('./components/header/header.page').then((m) => m.HeaderPage),
+    path: 'productdetails',
+    loadComponent: () => import('./components/productdetails/productdetails.page').then((m) => m.ProductdetailsPage),
   },
   {
-    path: 'header',
-    loadComponent: () => import('./components/header/header.page').then((m) => m.HeaderPage),
-  },
-  {
-    path: 'search',
-    loadComponent: () => import('./components/search/search.page').then((m) => m.SearchPage),
-  },
-  {
-    path: 'sidenav',
-    loadComponent: () => import('./components/sidenav/sidenav.page').then((m) => m.SidenavPage),
+    path: 'hometotalcard',
+    loadComponent: () => import('./components/hometotalcard/hometotalcard.page').then((m) => m.HometotalcardPage),
   },
 ];

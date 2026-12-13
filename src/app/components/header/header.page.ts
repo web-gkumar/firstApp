@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { IonTitle, IonToolbar, IonButton, IonButtons, IonIcon, IonMenuButton, IonHeader } from '@ionic/angular';
 import { addIcons } from 'ionicons';
-import { personCircle, search } from 'ionicons/icons';
+import { personCircle, search, notificationsCircleOutline } from 'ionicons/icons';
 
 @Component({
   selector: 'app-header',
@@ -11,7 +11,7 @@ import { personCircle, search } from 'ionicons/icons';
 })
 export class HeaderPage implements OnInit {
   constructor() {
-    addIcons({ personCircle, search });
+    addIcons({ personCircle, search, notificationsCircleOutline });
   }
 
   ngOnInit() {}

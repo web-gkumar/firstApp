@@ -4,45 +4,7 @@
   <app-header></app-header>
   <app-search></app-search>
   <ion-content>
-    <ion-grid>
-      <ion-row>
-        @for (item of totalsize; track item){
-        <ion-col>
-          <div
-            class="hmbox"
-            [style]="item.bgColor === 'primary' ? 'background: #e9f7ef; color: #176b45' : item.bgColor === 'secondary' ? 'background: #fff4df; color: #a66b13' : item.bgColor === 'tertiary' ? 'background: #eaf2ff; color: #2e66aa' : 'background: #f5edff; color: #8059aa'"
-          >
-            <ion-icon slot="icon-only" [name]="item.icon"></ion-icon>
-            <ion-title>{{ item.value }}</ion-title>
-            <ion-label>{{ item.title }}</ion-label>
-          </div>
-        </ion-col>
-        }
-      </ion-row>
-    </ion-grid>
-
-    <ion-list [inset]="true" class="ion-no-margin">
-      <ion-label class="listTitle">Recently Available Crops</ion-label>
-
-      @for (item of userlist; track item){
-      <ion-item-sliding>
-        <ion-item [button]="true" class="" [class]="item.status">
-          <ion-avatar slot="start"
-            ><img alt="userimg" src="https://ionicframework.com/docs/img/demos/avatar.svg"
-          /></ion-avatar>
-          <div class="card-content">
-            <ion-label>{{ item.crop }}</ion-label>
-            <ion-label class="username">{{ item.name }}- {{ item.location }}</ion-label>
-            <ion-label class="quntity">{{ item.quantity }}- {{ item.stock }}</ion-label>
-          </div>
-        </ion-item>
-        <ion-item-options slot="end">
-          <ion-item-option color="danger"><ion-icon name="information-circle-outline"></ion-icon></ion-item-option>
-          <ion-item-option color="tertiary"><ion-icon name="share-social-outline"></ion-icon></ion-item-option>
-          <ion-item-option color="warning"><ion-icon name="call-outline"></ion-icon></ion-item-option>
-        </ion-item-options>
-      </ion-item-sliding>
-      }
-    </ion-list>
+    <app-hometotalcard></app-hometotalcard>
+    <app-productlist></app-productlist>
   </ion-content>
 </div>

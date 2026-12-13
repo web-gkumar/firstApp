@@ -1,0 +1,13 @@
+<ion-grid>
+  <ion-row>
+    @for (item of totalsize; track item){
+    <ion-col>
+      <div class="hmbox" [style]="item.bgColor === 'primary' ? 'background: #e9f7ef; color: #176b45' : item.bgColor === 'secondary' ? 'background: #fff4df; color: #a66b13' : item.bgColor === 'tertiary' ? 'background: #eaf2ff; color: #2e66aa' : 'background: #f5edff; color: #8059aa'">
+        <ion-icon slot="icon-only" [name]="item.icon"></ion-icon>
+        <ion-title>{{ item.value }}</ion-title>
+        <ion-label>{{ item.title }}</ion-label>
+      </div>
+    </ion-col>
+    }
+  </ion-row>
+</ion-grid>
