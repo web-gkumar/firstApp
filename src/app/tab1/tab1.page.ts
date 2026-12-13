@@ -13,6 +13,7 @@ import { ProductlistPage } from '../components/productlist/productlist.page';
   imports: [HeaderPage, SearchPage, SidenavPage, HometotalcardPage, ProductlistPage, IonMenu, IonContent],
 })
 export class Tab1Page {
+  cropTitle = 'Recently Available Crops';
 
   constructor() {
   }

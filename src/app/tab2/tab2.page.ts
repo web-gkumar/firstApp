@@ -14,6 +14,7 @@ import { ProductlistPage } from '../components/productlist/productlist.page';
   imports: [HeaderPage, SearchPage, SidenavPage, ProductlistPage, IonMenu, IonContent],
 })
 export class Tab2Page {
+  title = 'Recently Buyer List';
   constructor() {}
 
 

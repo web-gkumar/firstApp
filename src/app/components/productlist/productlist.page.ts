@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { IonIcon, IonLabel, IonItem, IonList, IonAvatar, IonItemOption, IonItemOptions, IonItemSliding} from '@ionic/angular';
 
 @Component({
@@ -8,6 +8,9 @@ import { IonIcon, IonLabel, IonItem, IonList, IonAvatar, IonItemOption, IonItemO
   imports: [IonIcon, IonLabel, IonItem, IonList, IonAvatar, IonItemOption, IonItemOptions, IonItemSliding],
 })
 export class ProductlistPage implements OnInit {
+
+  @Input() title: string = '';
+  
   constructor() {}
 
   userlist:any [] = [

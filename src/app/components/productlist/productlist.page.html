@@ -1,5 +1,5 @@
 <ion-list [inset]="true" class="ion-no-margin">
-  <ion-label class="listTitle">Recently Available Crops</ion-label>
+  <ion-label class="listTitle">{{ title }}</ion-label>
   @for (item of userlist; track item){
   <ion-item-sliding>
     <ion-item [button]="true" class="" [class]="item.status">

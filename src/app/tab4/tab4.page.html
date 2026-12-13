@@ -3,7 +3,18 @@
 <div class="ion-page" id="main-content">
   <app-header></app-header>
   <app-search></app-search>
-  <ion-content class="ion-padding">
-    <p>Product List pages</p>
+  <ion-content class="ion-padding-top">
+    
+    <ion-grid>
+      <ion-label class="listTitle">All Recents Crops</ion-label>
+      <ion-row>
+        @for (item of catlist; track item){
+          <ion-col size="4">
+            <ion-avatar><img alt="img" [src]="item.image" /></ion-avatar>
+            <ion-label>{{ item.name }}</ion-label>
+          </ion-col>
+        }
+      </ion-row>
+    </ion-grid>
   </ion-content>
 </div>
