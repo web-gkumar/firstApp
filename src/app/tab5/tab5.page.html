@@ -2,10 +2,182 @@
 
 <div class="ion-page" id="main-content">
   <app-header></app-header>
-  <ion-content class="ion-padding">
-    <ion-button expand="block" (click)="googleLogin()">
-  <ion-icon name="logo-google" slot="start"></ion-icon>
-  Login with Google
-</ion-button>
+  <ion-content [fullscreen]="true" class="profile-content">
+    @if (islogin) {
+    <ion-button expand="block" (click)="googleLogin()"
+      ><ion-icon name="logo-google" slot="start"></ion-icon>Login with Google</ion-button
+    >
+    }@else {
+
+    <!-- Profile Banner -->
+    <div class="profile-banner">
+      <div class="banner-decoration">
+        <span class="leaf leaf-one">🌿</span>
+        <span class="leaf leaf-two">🍃</span>
+        <span class="farm-tractor">🚜</span>
+      </div>
+
+      <div class="profile-info">
+        <div class="avatar-wrapper">
+          <div class="avatar">
+            <img [src]="profile.avatar" alt="Farmer Profile" />
+          </div>
+
+          <button class="camera-btn" (click)="openEditProfile()">
+            <ion-icon name="camera-outline"></ion-icon>
+          </button>
+        </div>
+
+        <div class="profile-details">
+          <h2>{{ profile.name }}</h2>
+
+          <span class="role-badge">
+            <ion-icon name="leaf-outline"></ion-icon>
+            {{ profile.role }}
+          </span>
+
+          <p class="location">
+            <ion-icon name="location-outline"></ion-icon>
+            {{ profile.address }}
+          </p>
+
+          <ion-button class="edit-button" (click)="openEditProfile()">
+            <ion-icon name="create-outline" slot="start"></ion-icon>
+            Edit Profile
+          </ion-button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Statistics -->
+    <div class="stats-container">
+      @for (item of stats; track item) {
+      <div class="stat-card">
+        <ion-icon [name]="item.icon" class="stat-icon"> </ion-icon>
+
+        <div>
+          <h3>{{ item.value }}</h3>
+          <p>{{ item.label }}</p>
+        </div>
+      </div>
+      }
+    </div>
+
+    <!-- Personal Information -->
+    <div class="section-card">
+      <div class="section-title">
+        <ion-icon name="person-outline"></ion-icon>
+        <h3>Personal Information</h3>
+      </div>
+
+      <div class="info-row">
+        <ion-icon name="call-outline"></ion-icon>
+        <span>{{ profile.phone }}</span>
+        <ion-icon name="chevron-forward-outline" class="arrow"></ion-icon>
+      </div>
+
+      <div class="info-row">
+        <ion-icon name="mail-outline"></ion-icon>
+        <span>{{ profile.email }}</span>
+        <ion-icon name="chevron-forward-outline" class="arrow"></ion-icon>
+      </div>
+
+      <div class="info-row">
+        <ion-icon name="home-outline"></ion-icon>
+        <span>{{ profile.address }}</span>
+        <ion-icon name="chevron-forward-outline" class="arrow"></ion-icon>
+      </div>
+    </div>
+
+    <!-- Marketplace -->
+    <div class="section-card">
+      <div class="section-heading">
+        <ion-icon name="leaf-outline"></ion-icon>
+        <h3>My Marketplace</h3>
+      </div>
+      @for (item of marketplaceItems; track item) {
+      <div class="menu-row" (click)="openPage(item.route)">
+        <ion-icon [name]="item.icon" class="menu-icon"></ion-icon>
+
+        <span>{{ item.label }}</span>
+
+        <ion-icon name="chevron-forward-outline" class="arrow"> </ion-icon>
+      </div>
+
+      }
+    </div>
+
+    <!-- Account & Support -->
+    <div class="section-card">
+      <div class="section-heading">
+        <ion-icon name="headset-outline"></ion-icon>
+        <h3>Account & Support</h3>
+      </div>
+
+      @for (item of accountItems; track item) {
+      <div class="menu-row" (click)="openPage(item.route)">
+        <ion-icon [name]="item.icon" class="menu-icon"></ion-icon>
+        <span>{{ item.label }}</span>
+        <ion-icon name="chevron-forward-outline" class="arrow"> </ion-icon>
+      </div>
+      }
+
+      <div class="menu-row logout-row" (click)="logout()">
+        <ion-icon name="log-out-outline" class="menu-icon"></ion-icon>
+
+        <span>Logout</span>
+
+        <ion-icon name="chevron-forward-outline" class="arrow"> </ion-icon>
+      </div>
+    </div>
+
+    <div class="bottom-space"></div>
+
+    @if(isEditing){
+    <div class="edit-overlay">
+      <div class="edit-modal">
+        <div class="modal-header">
+          <h2>Edit Profile</h2>
+
+          <ion-button fill="clear" (click)="cancelEdit()">
+            <ion-icon name="close-outline"></ion-icon>
+          </ion-button>
+        </div>
+
+        <div class="form-group">
+          <ion-label>Full Name</ion-label>
+          <ion-input [(ngModel)]="editProfile.name" placeholder="Enter your name"> </ion-input>
+        </div>
+
+        <div class="form-group">
+          <ion-label>Mobile Number</ion-label>
+          <ion-input type="tel" [(ngModel)]="editProfile.phone" placeholder="Enter mobile number"> </ion-input>
+        </div>
+
+        <div class="form-group">
+          <ion-label>Email Address</ion-label>
+          <ion-input type="email" [(ngModel)]="editProfile.email" placeholder="Enter email"> </ion-input>
+        </div>
+
+        <div class="form-group">
+          <ion-label>Address</ion-label>
+          <ion-input [(ngModel)]="editProfile.address" placeholder="Enter address"> </ion-input>
+        </div>
+
+        <div class="modal-actions">
+          <ion-button fill="outline" color="medium" (click)="cancelEdit()"> Cancel </ion-button>
+
+          <ion-button color="success" (click)="saveProfile()">
+            <ion-icon name="checkmark-outline" slot="start"></ion-icon>
+            Save Changes
+          </ion-button>
+        </div>
+      </div>
+    </div>
+
+    }
+    <!-- Edit Profile Modal -->
+
+    }
   </ion-content>
 </div>

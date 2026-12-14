@@ -12,10 +12,10 @@ import { people, easelOutline, bagHandleOutline, boatOutline,  chevronForward, l
 export class HometotalcardPage implements OnInit {
 
   totalsize:any [] = [
-    { 'bgColor': 'primary', 'icon': 'people', 'title': 'total users', 'value': 1000 },
-    { 'bgColor': 'secondary', 'icon': 'easelOutline', 'title': 'total projects', 'value': 1000 },
-    { 'bgColor': 'tertiary', 'icon': 'bagHandleOutline', 'title': 'total orders', 'value': 1000 },
-    { 'bgColor': 'success', 'icon': 'boatOutline', 'title': 'total revenue', 'value': 1000 }
+    { 'bgColor': 'primary', 'icon': 'people', 'title': 'Total Farmers', 'value': 1000 },
+    { 'bgColor': 'secondary', 'icon': 'easelOutline', 'title': 'Total Buyers', 'value': 1000 },
+    { 'bgColor': 'tertiary', 'icon': 'bagHandleOutline', 'title': 'Available Crops', 'value': 1000 },
+    { 'bgColor': 'success', 'icon': 'boatOutline', 'title': 'Active Requirements', 'value': 1000 }
   ]
   constructor() {
       addIcons({ people, easelOutline, bagHandleOutline, boatOutline, chevronForward, listCircle, callOutline, shareSocialOutline, informationCircleOutline });
