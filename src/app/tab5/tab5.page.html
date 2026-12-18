@@ -3,30 +3,27 @@
 <div class="ion-page" id="main-content">
   <app-header></app-header>
   <ion-content [fullscreen]="true">
-    @if (islogin) {
+    @if (!tokenId) {
       <ion-button expand="block" (click)="googleLogin()"><ion-icon name="logo-google" slot="start"></ion-icon>Login with Google</ion-button>
     }@else {
-
     <ion-item color="secondary">
-      <ion-avatar> <img alt="Silhouette of a person's head" src="https://ionicframework.com/docs/img/demos/avatar.svg" />
+      <ion-avatar><img [src]="userData?.profileImage" alt="Google Profile" referrerpolicy="no-referrer" (error)="onImageError($event)"/>
         <button class="camera-btn" id="open-modal"><ion-icon name="camera-outline"></ion-icon></button>
       </ion-avatar>
       <div class="ion-text-wrap">
-        <h2>{{ name }}</h2>
-        <ion-label class="ion-display-block">{{ role }} - {{ address }}</ion-label>
-        <ion-label class="ion-display-block">{{ phone }}</ion-label>
-        <ion-label class="ion-display-block ion-padding-bottom">{{ email }}</ion-label>
+        <h2 class="ion-no-margin">{{ userData?.name }}</h2>
+        <ion-label class="ion-display-block">{{ userData?.role? userData?.role: 'Farmer' }} - {{ userData?.address? userData?.address: 'Update Your Address' }}</ion-label>
+        <ion-label class="ion-display-block">Phone- {{ userData?.phone ? userData?.phone : '+91 XXXXXXXXXX' }}</ion-label>
+        @if(userData?.email){
+          <ion-label class="ion-display-block ion-padding-bottom">Email- {{ userData?.email }}</ion-label>
+        }
       </div>
     </ion-item>
-
     <ion-button fill="outline" expand="block" id="product-modal">+ All Products</ion-button>
-
-
-
     }
   </ion-content>
 
-
+<!-- 
  <ion-modal trigger="product-modal" (willDismiss)="onWillDismiss($event)">
     <ng-template>
       <ion-toolbar color="secondary">
@@ -44,27 +41,139 @@
         <ion-item><span>Product Image</span><ion-input type="file"></ion-input></ion-item>
       </ion-content>
     </ng-template>
-  </ion-modal>
+  </ion-modal> -->
 
 
-   <ion-modal trigger="open-modal" (willDismiss)="onWillDismiss($event)">
-    <ng-template>
-      <ion-header>
-        <ion-toolbar>
-          <ion-buttons slot="start"><ion-button (click)="cancel()">Cancel</ion-button></ion-buttons>
-          <ion-label>Profile Details</ion-label>
-          <ion-buttons slot="end"><ion-button (click)="confirm()">Confirm</ion-button></ion-buttons>
-        </ion-toolbar>
-      </ion-header>
-      <ion-content class="ion-padding">
-      
-        <ion-item><ion-input type="text" placeholder="Your name" [(ngModel)]="name"></ion-input></ion-item>
-        <ion-item><ion-input type="email" placeholder="Your email" [(ngModel)]="email"></ion-input></ion-item>
-        <ion-item><ion-input type="tel" placeholder="Your phone" [(ngModel)]="phone"></ion-input></ion-item>
-        <ion-item><ion-input type="file"></ion-input></ion-item>
+   
+
+<ion-modal #profileModal trigger="open-modal">
+  <ng-template>
+    <ion-header>
+      <ion-toolbar color="secondary">
+        <ion-buttons slot="start">
+          <ion-button (click)="cancelProfile()">Cancel</ion-button>
+        </ion-buttons>
+
+        <ion-title>Profile Details</ion-title>
+
+        <ion-buttons slot="end">
+          <ion-button (click)="updateProfile()" [disabled]="isUpdating">
+            Save
+          </ion-button>
+        </ion-buttons>
+      </ion-toolbar>
+    </ion-header>
+
+    <ion-content class="ion-padding">
+
+      <form [formGroup]="profileForm" (ngSubmit)="updateProfile()">
+
+        <ion-list>
+
+          <ion-list-header>
+            <ion-label>Personal Information</ion-label>
+          </ion-list-header>
+
+          <ion-item>
+            <ion-input
+              label="Mobile Number"
+              labelPlacement="floating"
+              type="tel"
+              maxlength="10"
+              formControlName="mobile"
+              placeholder="Enter mobile number">
+            </ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-select
+              label="Select Role"
+              labelPlacement="floating"
+              formControlName="role">
+              <ion-select-option value="buyer">Buyer</ion-select-option>
+              <ion-select-option value="seller">Seller</ion-select-option>
+            </ion-select>
+          </ion-item>
+
+          <ion-list-header>
+            <ion-label>Location Information</ion-label>
+          </ion-list-header>
+
+          <ion-item>
+            <ion-input
+              label="Country"
+              labelPlacement="floating"
+              formControlName="country">
+            </ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-input
+              label="State"
+              labelPlacement="floating"
+              formControlName="state"
+              placeholder="Enter state">
+            </ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-input
+              label="District"
+              labelPlacement="floating"
+              formControlName="district"
+              placeholder="Enter district">
+            </ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-input
+              label="Village"
+              labelPlacement="floating"
+              formControlName="village"
+              placeholder="Enter village">
+            </ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-textarea
+              label="Full Address"
+              labelPlacement="floating"
+              formControlName="address"
+              placeholder="Enter full address"
+              rows="3">
+            </ion-textarea>
+          </ion-item>
+
+          <ion-item>
+            <ion-input
+              label="Pincode"
+              labelPlacement="floating"
+              type="text"
+              maxlength="6"
+              formControlName="pincode"
+              placeholder="Enter pincode">
+            </ion-input>
+          </ion-item>
+
+        </ion-list>
+
+        <ion-button
+          expand="block"
+          type="submit"
+          class="ion-margin-top"
+          [disabled]="profileForm.invalid || isUpdating">
+
+          {{ isUpdating ? 'Updating...' : 'Update Profile' }}
+
+        </ion-button>
+
+      </form>
+
+    </ion-content>
+  </ng-template>
+</ion-modal>
 
 
-      </ion-content>
-    </ng-template>
-  </ion-modal>
+
+
 </div>
