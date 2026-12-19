@@ -12,24 +12,10 @@ export class Auth {
 
   constructor(private http: HttpClient) { }
 
-  signup(data: any) {
-    return this.http.post(`${this.apiUrl}/register`, data);
-  }
-  login(data: any) {
+  googlelogin(data: any) {
     return this.http.post(`${this.apiUrl}/google-login`, data);
   }
-  forgotPassword(data: any) {
-    return this.http.post(`${this.apiUrl}/forgot-password`, data);
-  }
-  resetPassword(data: any) {
-    return this.http.post(`${this.apiUrl}/reset-password`, data);
-  }
-
-
-
-
-
-
+  
   get token(): string | null {
     return localStorage.getItem('token');
   }

@@ -8,172 +8,87 @@
     }@else {
     <ion-item color="secondary">
       <ion-avatar><img [src]="userData?.profileImage" alt="Google Profile" referrerpolicy="no-referrer" (error)="onImageError($event)"/>
-        <button class="camera-btn" id="open-modal"><ion-icon name="camera-outline"></ion-icon></button>
+        <button class="camera-btn" id="profileModel"><ion-icon name="camera-outline"></ion-icon></button>
       </ion-avatar>
       <div class="ion-text-wrap">
         <h2 class="ion-no-margin">{{ userData?.name }}</h2>
-        <ion-label class="ion-display-block">{{ userData?.role? userData?.role: 'Farmer' }} - {{ userData?.address? userData?.address: 'Update Your Address' }}</ion-label>
-        <ion-label class="ion-display-block">Phone- {{ userData?.phone ? userData?.phone : '+91 XXXXXXXXXX' }}</ion-label>
+        <ion-label class="ion-display-block">{{ userData?.role? userData?.role: 'Farmer'}} - {{ userData?.district }} {{ userData?.state }} {{ userData?.pincode }}</ion-label>
+        <ion-label class="ion-display-block">Phone- {{ userData?.mobile ? userData?.mobile : '+91 XXXXXXXXXX' }}</ion-label>
         @if(userData?.email){
           <ion-label class="ion-display-block ion-padding-bottom">Email- {{ userData?.email }}</ion-label>
         }
       </div>
     </ion-item>
-    <ion-button fill="outline" expand="block" id="product-modal">+ All Products</ion-button>
+    <ion-button fill="outline" expand="block" id="addProduct">+ All Products</ion-button>
     }
   </ion-content>
 
-<!-- 
- <ion-modal trigger="product-modal" (willDismiss)="onWillDismiss($event)">
-    <ng-template>
-      <ion-toolbar color="secondary">
-          <ion-buttons slot="start"><ion-button (click)="cancel()">Cancel</ion-button></ion-buttons>
-          <ion-label>Add Products</ion-label>
-          <ion-buttons slot="end"><ion-button (click)="confirm()">Confirm</ion-button></ion-buttons>
-        </ion-toolbar>
-
-      <ion-content class="ion-padding">
-        <ion-item><ion-input type="text" placeholder="Product Name"></ion-input></ion-item>
-        <ion-item><ion-input type="text" placeholder="Price Range"></ion-input></ion-item>
-        <ion-item><ion-input type="text" placeholder="Locations"></ion-input></ion-item>
-        <ion-item><ion-input type="text" placeholder="Total Weight"></ion-input></ion-item>
-        <ion-item><span>Delivery Date</span><ion-input type="date"></ion-input></ion-item>
-        <ion-item><span>Product Image</span><ion-input type="file"></ion-input></ion-item>
-      </ion-content>
-    </ng-template>
-  </ion-modal> -->
 
 
-   
-
-<ion-modal #profileModal trigger="open-modal">
+<ion-modal #profileModal trigger="profileModel" (willDismiss)="onWillDismiss($event)">
   <ng-template>
     <ion-header>
       <ion-toolbar color="secondary">
-        <ion-buttons slot="start">
-          <ion-button (click)="cancelProfile()">Cancel</ion-button>
-        </ion-buttons>
-
-        <ion-title>Profile Details</ion-title>
-
-        <ion-buttons slot="end">
-          <ion-button (click)="updateProfile()" [disabled]="isUpdating">
-            Save
-          </ion-button>
-        </ion-buttons>
+        <ion-buttons slot="start"><ion-button (click)="cancel(profileModal)"><ion-icon name="arrow-back-outline"></ion-icon></ion-button></ion-buttons>
+        <ion-title>Update Profile</ion-title>
       </ion-toolbar>
     </ion-header>
 
     <ion-content class="ion-padding">
-
-      <form [formGroup]="profileForm" (ngSubmit)="updateProfile()">
-
+       <form [formGroup]="profileForm" (ngSubmit)="updateProfile()">
         <ion-list>
-
-          <ion-list-header>
-            <ion-label>Personal Information</ion-label>
-          </ion-list-header>
-
+          <ion-item><ion-input type="tel" maxlength="10" formControlName="mobile" placeholder="Mobile number"></ion-input></ion-item>
           <ion-item>
-            <ion-input
-              label="Mobile Number"
-              labelPlacement="floating"
-              type="tel"
-              maxlength="10"
-              formControlName="mobile"
-              placeholder="Enter mobile number">
-            </ion-input>
-          </ion-item>
-
-          <ion-item>
-            <ion-select
-              label="Select Role"
-              labelPlacement="floating"
-              formControlName="role">
+            <ion-select formControlName="role">
               <ion-select-option value="buyer">Buyer</ion-select-option>
               <ion-select-option value="seller">Seller</ion-select-option>
             </ion-select>
           </ion-item>
-
-          <ion-list-header>
-            <ion-label>Location Information</ion-label>
-          </ion-list-header>
-
-          <ion-item>
-            <ion-input
-              label="Country"
-              labelPlacement="floating"
-              formControlName="country">
-            </ion-input>
-          </ion-item>
-
-          <ion-item>
-            <ion-input
-              label="State"
-              labelPlacement="floating"
-              formControlName="state"
-              placeholder="Enter state">
-            </ion-input>
-          </ion-item>
-
-          <ion-item>
-            <ion-input
-              label="District"
-              labelPlacement="floating"
-              formControlName="district"
-              placeholder="Enter district">
-            </ion-input>
-          </ion-item>
-
-          <ion-item>
-            <ion-input
-              label="Village"
-              labelPlacement="floating"
-              formControlName="village"
-              placeholder="Enter village">
-            </ion-input>
-          </ion-item>
-
-          <ion-item>
-            <ion-textarea
-              label="Full Address"
-              labelPlacement="floating"
-              formControlName="address"
-              placeholder="Enter full address"
-              rows="3">
-            </ion-textarea>
-          </ion-item>
-
-          <ion-item>
-            <ion-input
-              label="Pincode"
-              labelPlacement="floating"
-              type="text"
-              maxlength="6"
-              formControlName="pincode"
-              placeholder="Enter pincode">
-            </ion-input>
-          </ion-item>
-
+          <ion-item><ion-input formControlName="country" placeholder="Country Name"> </ion-input></ion-item>
+          <ion-item><ion-input formControlName="state" placeholder="State Name"></ion-input></ion-item>
+          <ion-item><ion-input formControlName="district" placeholder="District Name"></ion-input></ion-item>
+          <ion-item><ion-input formControlName="village" placeholder="Village Name"></ion-input></ion-item>
+          <ion-item><ion-textarea formControlName="address" placeholder="Full address" rows="3"></ion-textarea></ion-item>
+          <ion-item><ion-input type="text" maxlength="6" formControlName="pincode" placeholder="Pincode"></ion-input></ion-item>
         </ion-list>
-
-        <ion-button
-          expand="block"
-          type="submit"
-          class="ion-margin-top"
-          [disabled]="profileForm.invalid || isUpdating">
-
-          {{ isUpdating ? 'Updating...' : 'Update Profile' }}
-
-        </ion-button>
-
+        <ion-button expand="block" type="submit" class="ion-margin-top" [disabled]="profileForm.invalid || isUpdating">{{ isUpdating ? 'Updating...' : 'Update Profile' }}</ion-button>
       </form>
-
     </ion-content>
   </ng-template>
 </ion-modal>
 
 
+  <ion-modal #productModal trigger="addProduct" (willDismiss)="onWillDismiss($event)">
+  <ng-template>
+    <ion-header>
+      <ion-toolbar color="secondary">
+        <ion-buttons slot="start"><ion-button (click)="cancel(productModal)"><ion-icon name="arrow-back-outline"></ion-icon></ion-button></ion-buttons>
+        <ion-title>Add Products</ion-title>
+      </ion-toolbar>
+    </ion-header>
+
+    <ion-content class="ion-padding">
+      <form [formGroup]="createProduct" (ngSubmit)="submitProduct()">
+        <ion-item><ion-input type="text" formControlName="productName" placeholder="Product Name"></ion-input></ion-item>
+        <ion-item><ion-input type="text" formControlName="price" placeholder="Price Range"></ion-input></ion-item>
+        <ion-item><ion-input type="text" formControlName="location" placeholder="Locations"></ion-input></ion-item>
+        <ion-item><ion-input type="text" formControlName="quantity" placeholder="Total Quantity"></ion-input></ion-item>
+        <ion-item>
+            <ion-select formControlName="purpose">
+              <ion-select-option value="buy">Buy</ion-select-option>
+              <ion-select-option value="sell">Sell</ion-select-option>
+            </ion-select>
+          </ion-item>
+        <ion-item><span>Delivery Date</span><ion-input type="date" formControlName="deliveryDate"></ion-input></ion-item>
+        <ion-item><span>Product Image</span><ion-input type="file" formControlName="files"></ion-input></ion-item>
+        @if (imagePreview) {
+          <ion-item><img [src]="imagePreview" alt="Product preview" style="width: 100px; height: 100px; object-fit: cover;"> </ion-item>
+        }
+        <ion-button expand="block" type="submit" class="ion-margin-top" [disabled]="createProduct.invalid || isSubmitting">{{ isEditMode ? 'Update Product' : '+ Add Product' }}</ion-button>
+        </form>
+    </ion-content>
+  </ng-template>
+</ion-modal>
 
 
 </div>
