@@ -1,13 +1,7 @@
-/*
- * App Global CSS
- * ----------------------------------------------------------------------------
- * Put style rules here that you want to apply globally. These styles are for
- * the entire app and not just one component. Additionally, this file can be
- * used as an entry point to import other CSS/Sass files to be included in the
- * output CSS.
- * For more information on global stylesheets, visit the documentation:
- * https://ionicframework.com/docs/layout/global-stylesheets
- */
+:root {
+  --ion-color-secondary: linear-gradient(120deg,#064E3B 0%,#059669 55%,#167fcc 100%);;
+}
+
 
 /* Core CSS required for Ionic components to work properly */
 @import "@ionic/angular/css/core.css";
@@ -36,25 +30,14 @@
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
 @import '@ionic/angular/css/palettes/dark.system.css';
 
-
-
-ion-item {
-  --border-width:0;
-  --inner-border-width:0;
-  --border-style: none;
-  --inner-border-style: none;
-}
-
 .listTitle {font-size:16px;font-weight:bold;display:block;margin-bottom:20px;}
 
-.buyer {
-    .available {color:green !important;background:#e6ffe6;padding:5px 10px;border-radius:5px;font-size:13px !important;}
-    .username {font-size:13px !important;color:#666 !important;margin-bottom:5px;}
-    .quntity {font-size:13px !important;color:green !important;font-weight:500;margin-bottom:15px;}
+.buyer, .buy {
+    .stock {color:green !important;background:#e6ffe6;padding:5px 10px;border-radius:5px;font-size:13px !important;}
+    .createdDate {font-size:13px !important;color:#666 !important;margin-bottom:5px;}
 }
 
-.seller {
-    .available {color:red !important;background:#ffe6e6;padding:5px 10px;border-radius:5px;font-size:13px !important;}
-    .username {font-size:13px !important;color:#666 !important;margin-bottom:5px;}
-    .quntity {font-size:13px !important;color:red !important;font-weight:500;margin-bottom:15px;}
+.seller, .sell {
+    .stock {color:red !important;background:#ffe6e6;padding:5px 10px;border-radius:5px;font-size:13px !important;}
+    .createdDate {font-size:13px !important;color:#666 !important;margin-bottom:5px;}
 }

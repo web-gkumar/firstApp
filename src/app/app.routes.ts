@@ -16,4 +16,9 @@ export const routes: Routes = [
     path: 'hometotalcard',
     loadComponent: () => import('./components/hometotalcard/hometotalcard.page').then((m) => m.HometotalcardPage),
   },
+  {
+    path: 'profile-products',
+    loadComponent: () =>
+      import('./components/profile-products/profile-products.page').then((m) => m.ProfileProductsPage),
+  },
 ];

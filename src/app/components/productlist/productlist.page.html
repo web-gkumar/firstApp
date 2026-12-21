@@ -2,12 +2,12 @@
   <ion-label class="listTitle">{{ title }}</ion-label>
   @for (item of userlist; track item){
   <ion-item-sliding>
-    <ion-item [button]="true" class="" [class]="item.status">
+    <ion-item [button]="true" [class]="item.status">
       <ion-avatar slot="start"><img alt="userimg" src="https://ionicframework.com/docs/img/demos/avatar.svg"/></ion-avatar>
       <div class="card-content">
-        <ion-label>{{ item.crop }}</ion-label>
-        <ion-label class="username">{{ item.name }}- {{ item.location }}</ion-label>
-        <ion-label class="quntity">{{ item.quantity }}- {{ item.stock }}</ion-label>
+        <ion-label class="productname">{{ item.crop }}</ion-label>
+        <ion-label class="productprice">{{ item.name }}- {{ item.location }}</ion-label>
+        <ion-label class="stock">{{ item.quantity }}- {{ item.stock }}</ion-label>
       </div>
     </ion-item>
     <ion-item-options slot="end">
