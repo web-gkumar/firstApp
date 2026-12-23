@@ -4,7 +4,20 @@
   <app-header></app-header>
   <app-search></app-search>
   <ion-content>
-    <app-hometotalcard></app-hometotalcard>
-    <app-productlist [title]="cropTitle"></app-productlist>
+  <div class="catslider">
+      <div class="slideitem">
+      @for (item of crops; track item.name) {
+        <div class="crop-card" [class.active]="selectedCategory === item.name" (click)="selectedCategory = item.name">
+            <div class="catimg"><img [src]="item.image" /></div>
+            <p>{{ item.name }}</p>
+          </div>
+        }
+        </div>
+    </div>
+    <ion-label class="listTitle">All Recent Corps</ion-label>
+
+
+
+
   </ion-content>
 </div>
