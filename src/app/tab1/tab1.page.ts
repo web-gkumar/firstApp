@@ -1,31 +1,17 @@
 import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
-import { AlertController, IonContent, IonMenu, IonCol, IonGrid, IonRow } from '@ionic/angular';
+import { AlertController, IonContent, IonMenu, IonCol, IonGrid, IonRow, IonModal } from '@ionic/angular';
 import { HeaderPage } from '../components/header/header.page';
 import { SearchPage } from '../components/search/search.page';
 import { SidenavPage } from '../components/sidenav/sidenav.page';
 import { addIcons } from 'ionicons';
 import { home, leaf, people, gridOutline, settingsOutline, personOutline, searchOutline, notificationsOutline, personCircleOutline, locationOutline, leafOutline, nutritionOutline, flowerOutline } from 'ionicons/icons';
 
-
-interface Product {
-  id: number;
-  name: string;
-  hindiName: string;
-  price: number;
-  unit: string;
-  location: string;
-  stock: number;
-  image: string;
-  category: string;
-}
-
-
 @Component({
   selector: 'app-tab1',
   templateUrl: 'tab1.page.html',
   styleUrls: ['tab1.page.scss'],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
-  imports: [HeaderPage, SearchPage, SidenavPage, IonMenu, IonContent, IonCol, IonGrid, IonRow],
+  imports: [HeaderPage, SearchPage, SidenavPage, IonMenu, IonContent, IonCol, IonGrid, IonRow, IonModal],
 })
 export class Tab1Page {
   searchText = '';
@@ -49,7 +35,7 @@ export class Tab1Page {
     { name: 'Fruits', image: 'assets/favicon.png'},
   ];
 
-  products: Product[] = [
+  products:any = [
     {
       id: 1,
       name: 'Tomatoes',
@@ -114,5 +100,21 @@ export class Tab1Page {
   selectCategory(category: string) {
     this.selectedCategory = category;
   }
+
+
+selectedProduct: any = null;
+
+isProductModalOpen = false;
+
+openProductModal(product: any) {
+  this.selectedProduct = product;
+  this.isProductModalOpen = true;
+}
+
+closeProductModal() {
+  this.isProductModalOpen = false;
+  this.selectedProduct = null;
+}
+
 
 }

@@ -4,6 +4,81 @@
   <app-header></app-header>
   <app-search></app-search>
   <ion-content>
-    <app-productlist [title]="title"></app-productlist>
+
+    <ion-header>
+      <ion-toolbar color="secondary">
+        <ion-segment [value]="activeTab" (ionChange)="onTabChange($event)">
+          <ion-segment-button value="all"><ion-label>All ({{ allData?.length }})</ion-label></ion-segment-button>
+          <ion-segment-button value="buyer"><ion-label>Buyers ({{ buyerData?.length }})</ion-label></ion-segment-button>
+          <ion-segment-button value="seller"><ion-label>Sellers ({{ sellerData?.length }})</ion-label></ion-segment-button>
+        </ion-segment>
+      </ion-toolbar>
+    </ion-header>
+
+    <!--  All DATA -->
+    @if (activeTab === 'all') {
+    <ion-list>
+      @for (item of allData; track item){
+      <ion-item-sliding>
+        <ion-item [button]="true" [class]="item.purpose">
+          <ion-avatar slot="start"><img alt="img" src="https://ionicframework.com/docs/img/demos/thumbnail.svg"/></ion-avatar>
+          <div class="card-content">
+            <ion-label class="productname">{{ item.productName }} @if(item.price){- <small>₹ {{ item.price}} / kg</small>}</ion-label>
+            @if(item.updatedAt){<ion-label class="createdDate">Created Date: {{ item.updatedAt | date:'dd/MM/yy' }}</ion-label>} @if(item.purpose == 'buy'){<ion-label class="stock">Buy: {{ item.quantity}} Quantal</ion-label>}
+            @if(item.purpose == 'sell'){<ion-label class="stock">Sell: {{ item.quantity}} Quantal</ion-label>}
+          </div>
+        </ion-item>
+        <ion-item-options slot="end">
+          <ion-item-option color="warning">Share</ion-item-option>
+          <ion-item-option color="success">Call</ion-item-option>
+        </ion-item-options>
+      </ion-item-sliding>
+      }
+    </ion-list>
+    }
+
+    <!-- BUYERS DATA -->
+    @if (activeTab === 'buyer') {
+      <ion-list>
+      @for (item of buyerData; track item){
+      <ion-item-sliding>
+        <ion-item [button]="true" [class]="item.purpose">
+          <ion-avatar slot="start"><img alt="img" src="https://ionicframework.com/docs/img/demos/thumbnail.svg"/></ion-avatar>
+          <div class="card-content">
+            <ion-label class="productname">{{ item.productName }} @if(item.price){- <small>₹ {{ item.price}} / kg</small>}</ion-label>
+            @if(item.updatedAt){<ion-label class="createdDate">Created Date: {{ item.updatedAt | date:'dd/MM/yy' }}</ion-label>} @if(item.purpose == 'buy'){<ion-label class="stock">Buy: {{ item.quantity}} Quantal</ion-label>}
+            @if(item.purpose == 'sell'){<ion-label class="stock">Sell: {{ item.quantity}} Quantal</ion-label>}
+          </div>
+        </ion-item>
+        <ion-item-options slot="end">
+          <ion-item-option color="warning">Share</ion-item-option>
+          <ion-item-option color="success">Call</ion-item-option>
+        </ion-item-options>
+      </ion-item-sliding>
+      }
+    </ion-list>
+    }
+
+    <!-- SELLERS DATA -->
+    @if (activeTab === 'seller') {
+      <ion-list>
+      @for (item of sellerData; track item){
+      <ion-item-sliding>
+        <ion-item [button]="true" [class]="item.purpose">
+          <ion-avatar slot="start"><img alt="img" src="https://ionicframework.com/docs/img/demos/thumbnail.svg"/></ion-avatar>
+          <div class="card-content">
+            <ion-label class="productname">{{ item.productName }} @if(item.price){- <small>₹ {{ item.price}} / kg</small>}</ion-label>
+            @if(item.updatedAt){<ion-label class="createdDate">Created Date: {{ item.updatedAt | date:'dd/MM/yy' }}</ion-label>} @if(item.purpose == 'buy'){<ion-label class="stock">Buy: {{ item.quantity}} Quantal</ion-label>}
+            @if(item.purpose == 'sell'){<ion-label class="stock">Sell: {{ item.quantity}} Quantal</ion-label>}
+          </div>
+        </ion-item>
+        <ion-item-options slot="end">
+          <ion-item-option color="warning">Share</ion-item-option>
+          <ion-item-option color="success">Call</ion-item-option>
+        </ion-item-options>
+      </ion-item-sliding>
+      }
+    </ion-list>
+    }
   </ion-content>
 </div>

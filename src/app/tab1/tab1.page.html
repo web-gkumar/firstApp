@@ -16,22 +16,56 @@
       <ion-row>
         @for(product of products; track product;){
         <ion-col size="6" size-md="4" size-lg="2">
-          <ion-card>
+          <ion-card (click)="openProductModal(product)">
             <ion-thumbnail><img [src]="product.image" /></ion-thumbnail>
             <ion-card-header>
               <ion-card-title>{{ product.name }} <small>({{ product.hindiName }})</small> </ion-card-title>
               <ion-card-subtitle>Price ₹{{ product.price }}/{{ product.unit }}</ion-card-subtitle>
             </ion-card-header>
             <ion-card-content>
-              <ion-label class="ion-display-block"><small><ion-icon name="location-outline"></ion-icon> {{ product.location }}</small></ion-label>
-              <ion-label class="ion-display-block"><small>Available: {{ product.stock }}kg</small></ion-label>
+              <ion-label class="ion-display-block"><ion-icon name="location-outline"></ion-icon> {{ product.location }}</ion-label>
+              <ion-label class="ion-display-block">Available: {{ product.stock }}kg</ion-label>
             </ion-card-content>
-            <ion-button expand="block"><small>Contact Seller</small></ion-button>
           </ion-card>
         </ion-col>
       }
       </ion-row>
     </ion-grid>
+
+
+
+
+
+
+<ion-modal [isOpen]="isProductModalOpen" (didDismiss)="closeProductModal()">
+  <ng-template>
+    <ion-header>
+      <ion-toolbar color="secondary">
+        <ion-title>Product Details</ion-title>
+        <ion-buttons slot="end"><ion-button color="light" (click)="closeProductModal()">Close</ion-button></ion-buttons>
+      </ion-toolbar>
+    </ion-header>
+
+    <ion-content class="ion-padding">
+      @if(selectedProduct) {
+        <ion-thumbnail style="width:100%; height:200px;"><img [src]="selectedProduct.image" style="width:100%; height:100%; object-fit:cover;"/></ion-thumbnail>
+        <h2> {{ selectedProduct.name }} ({{ selectedProduct.hindiName }})</h2>
+        <h3>₹{{ selectedProduct.price }}/{{ selectedProduct.unit }}</h3>
+
+        <ion-list>
+          <ion-item><ion-label><h3>Location</h3><p>{{ selectedProduct.location }}</p></ion-label></ion-item>
+          <ion-item><ion-label><h3>Available Stock</h3><p>{{ selectedProduct.stock }} kg</p></ion-label></ion-item>
+          <ion-item><ion-label><h3>Product Name</h3><p>{{ selectedProduct.name }}</p></ion-label></ion-item>
+        </ion-list>
+        <ion-button expand="block">Contact Seller</ion-button>
+      }
+    </ion-content>
+  </ng-template>
+</ion-modal>
+
+
+
+
 
   </ion-content>
 </div>

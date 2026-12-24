@@ -1,15 +1,14 @@
 import { Component, OnInit } from '@angular/core';
-import { IonContent, IonMenu} from '@ionic/angular';
 import { HeaderPage } from '../components/header/header.page';
 import { SearchPage } from '../components/search/search.page';
 import { SidenavPage } from '../components/sidenav/sidenav.page';
-import { IonCol, IonGrid, IonRow, IonAvatar, IonLabel } from '@ionic/angular';
+import { IonContent, IonMenu, IonCol, IonGrid, IonRow, IonAvatar, IonCard, IonCardTitle } from '@ionic/angular';
 
 @Component({
   selector: 'app-tab4',
   templateUrl: './tab4.page.html',
   styleUrls: ['./tab4.page.scss'],
-  imports: [HeaderPage, SearchPage, SidenavPage, IonMenu, IonContent, IonCol, IonGrid, IonRow, IonAvatar, IonLabel],
+  imports: [HeaderPage, SearchPage, SidenavPage, IonMenu, IonContent, IonCol, IonGrid, IonRow, IonAvatar, IonCard, IonCardTitle],
 })
 export class Tab4Page implements OnInit {
 

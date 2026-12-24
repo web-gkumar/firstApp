@@ -31,7 +31,9 @@
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
 @import '@ionic/angular/css/palettes/dark.system.css';
 
-.listTitle {font-size:16px;font-weight:bold;display:block;margin-bottom:20px;}
+
+
+
 
 .buyer, .buy {
     .stock {color:green !important;background:#e6ffe6;padding:5px 10px;border-radius:5px;font-size:13px !important;}
@@ -41,4 +43,14 @@
 .seller, .sell {
     .stock {color:red !important;background:#ffe6e6;padding:5px 10px;border-radius:5px;font-size:13px !important;}
     .createdDate {font-size:13px !important;color:#666 !important;margin-bottom:5px;}
+}
+
+
+.catlist {height:50px;overflow:hidden;background:#fff;position:sticky;top:0;z-index:99;padding:0 10px;
+  .catitem {display:flex;overflow-y:scroll;height:60px;
+    .catbtn {font-size:11px;--border-radius:20px;height:30px;
+      ion-icon {margin-right:5px;}
+      &.active {background:#168143;color:white;border-color:#168143;border-radius:20px;}
+    }
+  }
 }

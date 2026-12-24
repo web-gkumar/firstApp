@@ -1,21 +1,47 @@
-import { Component } from '@angular/core';
-import { IonContent, IonMenu} from '@ionic/angular';
+import { Component, OnInit } from '@angular/core';
+import { IonContent, IonMenu, IonItem, IonList, IonAvatar, IonLabel, IonHeader, IonSegment, IonSegmentButton, IonToolbar, IonItemOption, IonItemOptions, IonItemSliding} from '@ionic/angular';
+import { DatePipe } from '@angular/common';
 import { HeaderPage } from '../components/header/header.page';
 import { SearchPage } from '../components/search/search.page';
 import { SidenavPage } from '../components/sidenav/sidenav.page';
-import { ProductlistPage } from '../components/productlist/productlist.page';
-
-
+import { Crud } from '../shared/services/crud';
 
 @Component({
   selector: 'app-tab2',
   templateUrl: 'tab2.page.html',
   styleUrls: ['tab2.page.scss'],
-  imports: [HeaderPage, SearchPage, SidenavPage, ProductlistPage, IonMenu, IonContent],
+  imports: [ HeaderPage, SearchPage, SidenavPage, IonContent, IonMenu, IonItem, IonList, IonAvatar, IonLabel, IonHeader, IonSegment, IonSegmentButton, IonToolbar, DatePipe, IonItemOption, IonItemOptions, IonItemSliding],
 })
-export class Tab2Page {
-  title = 'Recently Buyer List';
-  constructor() {}
+export class Tab2Page implements OnInit {
+  activeTab: 'all' | 'buyer' | 'seller' = 'all';
+  allData: any[] = [];
+  buyerData: any[] = [];
+  sellerData: any[] = [];
+
+  constructor(private CrudService: Crud) {}
+
+  ngOnInit(): void {
+    this.getAllData();
+  }
+
+  getAllData() {
+    this.CrudService.getOrders().subscribe((res: any) => {
+      this.allData = res.data || [];
+      this.buyerData = this.allData.filter(
+        (item: any) => item.purpose === 'buy'
+      );
+      this.sellerData = this.allData.filter(
+        (item: any) => item.purpose === 'sell'
+      );
+    });
+
+  }
+
+  onTabChange(event: any) {
+    this.activeTab = event.detail.value as 'all' | 'buyer' | 'seller';
+  }
+
+
 
 
 }
