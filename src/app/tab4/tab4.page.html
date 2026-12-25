@@ -7,9 +7,9 @@
     
     <ion-grid>
       <ion-row>
-        @for (item of catlist; track item){
+        @for (item of categories; track item){
           <ion-col size="6" size-sm="3" size-md="2" size-lg="2">
-          <ion-card>
+          <ion-card [class.active]="selectedCategory === item._id" (click)="selectCategory(item._id)">
             <ion-avatar><img [src]="item.image" /></ion-avatar>
             <ion-card-title>{{ item.name }}</ion-card-title>
           </ion-card>
@@ -17,5 +17,40 @@
         }
       </ion-row>
     </ion-grid>
+
+
+
+
+
+
+
+
+
+<div class="product-list">
+
+  @for (product of filteredProducts; track product._id) {
+
+    <div class="product-card">
+
+      <img [src]="product.image" />
+
+      <h3>{{ product.name }}</h3>
+
+    </div>
+
+  } @empty {
+
+    <p>No products available</p>
+
+  }
+
+</div>
+
+
+
+
+
+
+
   </ion-content>
 </div>

@@ -4,7 +4,7 @@ import { HeaderPage } from '../components/header/header.page';
 import { SearchPage } from '../components/search/search.page';
 import { SidenavPage } from '../components/sidenav/sidenav.page';
 import { addIcons } from 'ionicons';
-import { home, leaf, people, gridOutline, settingsOutline, personOutline, searchOutline, notificationsOutline, personCircleOutline, locationOutline, leafOutline, nutritionOutline, flowerOutline } from 'ionicons/icons';
+import { arrowBackOutline, locationOutline, leafOutline, nutritionOutline, flowerOutline } from 'ionicons/icons';
 
 @Component({
   selector: 'app-tab1',
@@ -94,7 +94,7 @@ export class Tab1Page {
   ];
 
   constructor() {
-    addIcons({ searchOutline, notificationsOutline, personCircleOutline, locationOutline, leafOutline, nutritionOutline, flowerOutline });
+    addIcons({ arrowBackOutline, locationOutline, leafOutline, nutritionOutline, flowerOutline });
   }
 
   selectCategory(category: string) {

@@ -5,22 +5,18 @@
   <app-search></app-search>
   <ion-content>
 
-    <ion-header>
-      <ion-toolbar color="secondary">
-        <ion-segment [value]="activeTab" (ionChange)="onTabChange($event)">
-          <ion-segment-button value="all"><ion-label>All ({{ allData?.length }})</ion-label></ion-segment-button>
-          <ion-segment-button value="buyer"><ion-label>Buyers ({{ buyerData?.length }})</ion-label></ion-segment-button>
-          <ion-segment-button value="seller"><ion-label>Sellers ({{ sellerData?.length }})</ion-label></ion-segment-button>
-        </ion-segment>
-      </ion-toolbar>
-    </ion-header>
+  <ion-segment [value]="activeTab" (ionChange)="onTabChange($event)">
+      <ion-segment-button value="all"><ion-label>All ({{ allData?.length }})</ion-label></ion-segment-button>
+      <ion-segment-button value="buyer"><ion-label>Buyers ({{ buyerData?.length }})</ion-label></ion-segment-button>
+      <ion-segment-button value="seller"><ion-label>Sellers ({{ sellerData?.length }})</ion-label></ion-segment-button>
+  </ion-segment>
 
     <!--  All DATA -->
     @if (activeTab === 'all') {
     <ion-list>
       @for (item of allData; track item._id){
       <ion-item-sliding>
-        <ion-item [button]="true" [class]="item.purpose">
+        <ion-item [button]="true" [class]="item.purpose" (click)="userDetails(item)">
           <ion-avatar slot="start"><img alt="img" src="https://ionicframework.com/docs/img/demos/thumbnail.svg"/></ion-avatar>
           <div class="card-content">
             <ion-label class="productname">{{ item.productName }} @if(item.price){- <small>₹ {{ item.price}} / kg</small>}</ion-label>
@@ -46,7 +42,7 @@
       <ion-list>
       @for (item of buyerData; track item._id){
       <ion-item-sliding>
-        <ion-item [button]="true" [class]="item.purpose">
+        <ion-item [button]="true" [class]="item.purpose" (click)="userDetails(item)">
           <ion-avatar slot="start"><img alt="img" src="https://ionicframework.com/docs/img/demos/thumbnail.svg"/></ion-avatar>
           <div class="card-content">
             <ion-label class="productname">{{ item.productName }} @if(item.price){- <small>₹ {{ item.price}} / kg</small>}</ion-label>
@@ -68,7 +64,7 @@
       <ion-list>
       @for (item of sellerData; track item._id){
       <ion-item-sliding>
-        <ion-item [button]="true" [class]="item.purpose">
+        <ion-item [button]="true" [class]="item.purpose" (click)="userDetails(item)">
           <ion-avatar slot="start"><img alt="img" src="https://ionicframework.com/docs/img/demos/thumbnail.svg"/></ion-avatar>
           <div class="card-content">
             <ion-label class="productname">{{ item.productName }} @if(item.price){- <small>₹ {{ item.price}} / kg</small>}</ion-label>
@@ -84,5 +80,46 @@
       }
     </ion-list>
     }
+
+
+
+
+
+
+
+
+
+
+<ion-modal [isOpen]="isProductModalOpen" (didDismiss)="closeProductModal()">
+  <ng-template>
+    <ion-header>
+      <ion-toolbar color="secondary">
+        <ion-buttons slot="start"><ion-button (click)="closeProductModal()"><ion-icon name="arrow-back-outline"></ion-icon></ion-button></ion-buttons>
+        <ion-title>Product Details</ion-title>
+      </ion-toolbar>
+    </ion-header>
+
+    <ion-content class="ion-padding">
+      @if(selectedProduct) {
+        <ion-avatar style="width:100%; height:200px;"><img [src]="selectedProduct.image" style="width:100%; height:100%; object-fit:cover;"/></ion-avatar>
+        <h2> {{ selectedProduct.name }} ({{ selectedProduct.hindiName }})</h2>
+        <h3>₹{{ selectedProduct.price }}/{{ selectedProduct.unit }}</h3>
+        <ion-list>
+          <ion-item><ion-label><h3>Location</h3><p>{{ selectedProduct.location }}</p></ion-label></ion-item>
+          <ion-item><ion-label><h3>Available Stock</h3><p>{{ selectedProduct.stock }} kg</p></ion-label></ion-item>
+          <ion-item><ion-label><h3>Product Name</h3><p>{{ selectedProduct.name }}</p></ion-label></ion-item>
+        </ion-list>
+        <ion-button expand="block">Contact Seller</ion-button>
+      }
+    </ion-content>
+  </ng-template>
+</ion-modal>
+
+
+
+
+
+
+
   </ion-content>
 </div>
