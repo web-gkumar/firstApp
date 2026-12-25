@@ -93,7 +93,7 @@ export class Tab1Page {
     }
   ];
 
-  constructor(private alertController: AlertController) {
+  constructor() {
     addIcons({ searchOutline, notificationsOutline, personCircleOutline, locationOutline, leafOutline, nutritionOutline, flowerOutline });
   }
 

@@ -11,6 +11,5 @@ import { SidenavPage } from '../components/sidenav/sidenav.page';
   imports: [HeaderPage, SearchPage, SidenavPage, IonMenu, IonContent],
 })
 export class Tab3Page {
-  title = 'Recently Seller List';
   constructor() {}
 }

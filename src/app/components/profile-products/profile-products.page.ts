@@ -1,4 +1,5 @@
 import { ChangeDetectorRef, Component, OnInit, ViewChild } from '@angular/core';
+import { LoaderPage } from '../loader/loader.page';
 import { CommonModule } from '@angular/common';
 import { OverlayEventDetail } from '@ionic/core';
 import { FormGroup, FormBuilder, Validators, ReactiveFormsModule } from '@angular/forms';
@@ -12,7 +13,7 @@ import { arrowBackOutline, createOutline, trashOutline,  } from 'ionicons/icons'
   selector: 'app-profile-products',
   templateUrl: './profile-products.page.html',
   styleUrls: ['./profile-products.page.scss'],
-  imports: [CommonModule, ReactiveFormsModule, IonModal, IonLabel, IonToolbar, IonHeader, IonThumbnail, IonItem, IonButtons, IonButton, IonList, IonIcon, IonTitle, IonSelect, IonSelectOption, IonInput, IonContent, IonItemOption, IonItemOptions, IonItemSliding],
+  imports: [LoaderPage, CommonModule, ReactiveFormsModule, IonModal, IonLabel, IonToolbar, IonHeader, IonThumbnail, IonItem, IonButtons, IonButton, IonList, IonIcon, IonTitle, IonSelect, IonSelectOption, IonInput, IonContent, IonItemOption, IonItemOptions, IonItemSliding],
 })
 export class ProfileProductsPage implements OnInit {
   @ViewChild('productModal') productModal!: IonModal;
@@ -48,11 +49,12 @@ constructor(
   }
 
 
-getAllProducts(){
+ getAllProducts(){
     this.crudService.getOrders().subscribe((res: any) => {
       this.AllProducts = res.data;
-      console.log(this.AllProducts)
+      this.cdr.detectChanges();
     })
+    
   }
 
 
@@ -121,21 +123,17 @@ getAllProducts(){
       if (this.selectedFile) {
         formData.append('productImage', this.selectedFile);
       }
-  
       this.isSubmitting = true;
-  
       // Update existing product
       if (this.isEditMode && this.productId) {
         this.crudService.updateOrder( this.productId, formData).subscribe({
           next: (res: any) => {
-            if (res.success) {
-              alert('Product updated successfully');
+            if (res.success) { alert('Product updated successfully');
               this.closeProductModal();
             }
             this.isSubmitting = false;
           },
-          error: (err:any) => {
-            console.error('Product Update Error:', err);
+          error: (err:any) => { console.error('Product Update Error:', err);
             this.isSubmitting = false;
           }
         });
@@ -153,8 +151,7 @@ getAllProducts(){
             this.isSubmitting = false;
           },
   
-          error: (err:any) => {
-            console.error('Product Create Error:', err);
+          error: (err:any) => { console.error('Product Create Error:', err);
             this.isSubmitting = false;
           }
         });
@@ -165,35 +162,24 @@ getAllProducts(){
 
 // ---------------- DELETE PRODUCT ----------------
 deleteProduct(product: any) {
-
   if (!confirm(`Are you sure you want to delete "${product.productName}"?`)) {
     return;
   }
 
   this.crudService.deleteItem(product._id).subscribe({
-
     next: (res: any) => {
-
       if (res.success) {
-
-        // Remove product from frontend list
-        this.AllProducts = this.AllProducts.filter(
-          (item: any) => item._id !== product._id
-        );
-
+        this.AllProducts = this.AllProducts.filter((item: any) => item._id !== product._id);
         alert('Product deleted successfully');
-
       } else {
         alert(res.message || 'Product could not be deleted');
       }
 
     },
 
-    error: (err: any) => {
-      console.error('Delete Product Error:', err);
+    error: (err: any) => {console.error('Delete Product Error:', err);
       alert('Something went wrong while deleting product');
     }
-
   });
 
 }
@@ -225,9 +211,7 @@ deleteProduct(product: any) {
   
   
     onWillDismiss(event: CustomEvent<OverlayEventDetail>) {
-      if (event.detail.role === 'cancel') {
-
-      }
+      if (event.detail.role === 'cancel') {}
     }
 
 

@@ -16,7 +16,12 @@
       <ion-item-option color="warning" (click)="editProduct(item)"><ion-icon name="create-outline"></ion-icon></ion-item-option>
     </ion-item-options>
   </ion-item-sliding>
+  }@empty {
+      @for (item of [1,2,3]; track item) {
+        <app-loader></app-loader>
+      }
   }
+  
 </ion-list>
 
 

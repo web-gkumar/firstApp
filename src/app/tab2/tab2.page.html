@@ -18,7 +18,7 @@
     <!--  All DATA -->
     @if (activeTab === 'all') {
     <ion-list>
-      @for (item of allData; track item){
+      @for (item of allData; track item._id){
       <ion-item-sliding>
         <ion-item [button]="true" [class]="item.purpose">
           <ion-avatar slot="start"><img alt="img" src="https://ionicframework.com/docs/img/demos/thumbnail.svg"/></ion-avatar>
@@ -33,6 +33,10 @@
           <ion-item-option color="success">Call</ion-item-option>
         </ion-item-options>
       </ion-item-sliding>
+      }@empty {
+         @for (item of [1,2,3]; track item) {
+            <app-loader></app-loader>
+         }
       }
     </ion-list>
     }
@@ -40,7 +44,7 @@
     <!-- BUYERS DATA -->
     @if (activeTab === 'buyer') {
       <ion-list>
-      @for (item of buyerData; track item){
+      @for (item of buyerData; track item._id){
       <ion-item-sliding>
         <ion-item [button]="true" [class]="item.purpose">
           <ion-avatar slot="start"><img alt="img" src="https://ionicframework.com/docs/img/demos/thumbnail.svg"/></ion-avatar>
@@ -62,7 +66,7 @@
     <!-- SELLERS DATA -->
     @if (activeTab === 'seller') {
       <ion-list>
-      @for (item of sellerData; track item){
+      @for (item of sellerData; track item._id){
       <ion-item-sliding>
         <ion-item [button]="true" [class]="item.purpose">
           <ion-avatar slot="start"><img alt="img" src="https://ionicframework.com/docs/img/demos/thumbnail.svg"/></ion-avatar>

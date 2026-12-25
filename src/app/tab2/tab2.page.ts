@@ -1,16 +1,17 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { IonContent, IonMenu, IonItem, IonList, IonAvatar, IonLabel, IonHeader, IonSegment, IonSegmentButton, IonToolbar, IonItemOption, IonItemOptions, IonItemSliding} from '@ionic/angular';
 import { DatePipe } from '@angular/common';
 import { HeaderPage } from '../components/header/header.page';
 import { SearchPage } from '../components/search/search.page';
 import { SidenavPage } from '../components/sidenav/sidenav.page';
+import { LoaderPage } from '../components/loader/loader.page'
 import { Crud } from '../shared/services/crud';
 
 @Component({
   selector: 'app-tab2',
   templateUrl: 'tab2.page.html',
   styleUrls: ['tab2.page.scss'],
-  imports: [ HeaderPage, SearchPage, SidenavPage, IonContent, IonMenu, IonItem, IonList, IonAvatar, IonLabel, IonHeader, IonSegment, IonSegmentButton, IonToolbar, DatePipe, IonItemOption, IonItemOptions, IonItemSliding],
+  imports: [ HeaderPage, LoaderPage, SearchPage, SidenavPage, IonContent, IonMenu, IonItem, IonList, IonAvatar, IonLabel, IonHeader, IonSegment, IonSegmentButton, IonToolbar, DatePipe, IonItemOption, IonItemOptions, IonItemSliding],
 })
 export class Tab2Page implements OnInit {
   activeTab: 'all' | 'buyer' | 'seller' = 'all';
@@ -18,7 +19,11 @@ export class Tab2Page implements OnInit {
   buyerData: any[] = [];
   sellerData: any[] = [];
 
-  constructor(private CrudService: Crud) {}
+  constructor(
+    private cdr: ChangeDetectorRef,
+    private CrudService: Crud
+
+  ) {}
 
   ngOnInit(): void {
     this.getAllData();
@@ -33,6 +38,7 @@ export class Tab2Page implements OnInit {
       this.sellerData = this.allData.filter(
         (item: any) => item.purpose === 'sell'
       );
+      this.cdr.detectChanges();
     });
 
   }
