@@ -18,11 +18,11 @@
         <ion-col size="6" size-md="4" size-lg="2">
           <ion-card (click)="openProductModal(product)">
             <ion-thumbnail><img [src]="product.image" /></ion-thumbnail>
-            <ion-card-content>
+            <div class="carditem">
               <ion-card-title>{{ product.name }} <small>({{ product.hindiName }})- ₹{{ product.price }}/{{ product.unit }}</small> </ion-card-title>
               <ion-label class="ion-display-block"><ion-icon name="location-outline"></ion-icon> {{ product.location }}</ion-label>
               <ion-label class="ion-display-block">Available: {{ product.stock }}kg</ion-label>
-            </ion-card-content>
+            </div>
           </ion-card>
         </ion-col>
       }
