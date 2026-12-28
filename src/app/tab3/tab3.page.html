@@ -2,8 +2,75 @@
 
 <div class="ion-page" id="main-content">
   <app-header></app-header>
-  <app-search></app-search>
-  <ion-content>
-    Tab 3
+
+  <!-- अगर कोई चैट खुली है तो उसका Header -->
+  @if (receiverId) {
+    <ion-header>
+      <ion-toolbar color="secondary">
+        <ion-buttons slot="start">
+          <ion-button (click)="backToInbox()"><ion-icon name="arrow-back-outline"></ion-icon></ion-button>
+        </ion-buttons>
+        <ion-title>
+          {{ receiverName }}
+          @if (productName) { <small style="display:block; font-size:11px;">Product: {{ productName }}</small> }
+        </ion-title>
+      </ion-toolbar>
+    </ion-header>
+  }
+
+  <ion-content class="ion-padding">
+    <!-- VIEW 1: INBOX (सभी चैट्स की लिस्ट) -->
+    @if (!receiverId) {
+      <ion-list>
+        @for (chat of chatList; track chat.partnerId) {
+          <ion-item [button]="true" (click)="openChat(chat.partnerId, chat.partnerName, chat.productName)">
+            <ion-avatar slot="start">
+              <img src="https://ionicframework.com" />
+            </ion-avatar>
+            <ion-label>
+              <h2><strong>{{ chat.partnerName }}</strong></h2>
+              @if (chat.productName) { <p style="color: #2dd36f; font-size: 12px;">Item: {{ chat.productName }}</p> }
+              <p>{{ chat.lastMessage }}</p>
+            </ion-label>
+            <small slot="end">{{ chat.time | date:'shortTime' }}</small>
+          </ion-item>
+        } @empty {
+          <div class="ion-text-center ion-padding" style="margin-top: 25%;">
+            <ion-icon name="chatbubbles-outline" style="font-size: 48px; color: gray;"></ion-icon>
+            <p>No chats yet. Click "Chat" on any product to start talking!</p>
+          </div>
+        }
+      </ion-list>
+    }
+
+    <!-- VIEW 2: ACTIVE CONVERSATION (मैसेज बॉक्स) -->
+    @else {
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        @for (msg of messages; track msg._id) {
+          <div [style.align-self]="msg.senderId === currentUser?._id ? 'flex-end' : 'flex-start'"
+               [style.background]="msg.senderId === currentUser?._id ? '#dcf8c6' : '#f1f0f0'"
+               style="max-width: 75%; padding: 10px 14px; border-radius: 14px; color: #000;">
+            <div>{{ msg.text }}</div>
+            <small style="display: block; text-align: right; font-size: 10px; color: #555; margin-top: 4px;">
+              {{ msg.createdAt | date:'shortTime' }}
+            </small>
+          </div>
+        }
+      </div>
+    }
   </ion-content>
+
+  <!-- MESSAGE INPUT BOX -->
+  @if (receiverId) {
+    <ion-footer>
+      <ion-toolbar>
+        <ion-item lines="none">
+          <ion-input [(ngModel)]="newMessage" placeholder="Type a message..." (keyup.enter)="sendMessage()"></ion-input>
+          <ion-button slot="end" color="success" (click)="sendMessage()">
+            <ion-icon name="send-outline"></ion-icon>
+          </ion-button>
+        </ion-item>
+      </ion-toolbar>
+    </ion-footer>
+  }
 </div>

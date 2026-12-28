@@ -1,120 +1,163 @@
-import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
-import { AlertController, IonContent, IonMenu, IonCol, IonGrid, IonRow, IonModal } from '@ionic/angular';
+import { Component, CUSTOM_ELEMENTS_SCHEMA, OnInit, ChangeDetectorRef } from '@angular/core';
+import { Router } from '@angular/router';
+import {
+  IonContent,
+  IonMenu,
+  IonCol,
+  IonGrid,
+  IonRow,
+  IonModal,
+  IonButton,
+  IonIcon,
+  IonCard,
+  IonThumbnail,
+  IonCardTitle,
+  IonLabel,
+  IonHeader,
+  IonToolbar,
+  IonButtons,
+  IonTitle,
+  IonList,
+  IonItem,
+} from '@ionic/angular';
 import { HeaderPage } from '../components/header/header.page';
 import { SearchPage } from '../components/search/search.page';
 import { SidenavPage } from '../components/sidenav/sidenav.page';
+import { Crud } from '../shared/services/crud';
+import { environment } from '../../environments/environment';
 import { addIcons } from 'ionicons';
-import { arrowBackOutline, locationOutline, leafOutline, nutritionOutline, flowerOutline } from 'ionicons/icons';
+import {
+  arrowBackOutline,
+  locationOutline,
+  gridOutline,
+  personOutline,
+  chatbubbleEllipsesOutline,
+} from 'ionicons/icons';
 
 @Component({
   selector: 'app-tab1',
   templateUrl: 'tab1.page.html',
   styleUrls: ['tab1.page.scss'],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
-  imports: [HeaderPage, SearchPage, SidenavPage, IonMenu, IonContent, IonCol, IonGrid, IonRow, IonModal],
+  imports: [
+    HeaderPage,
+    SearchPage,
+    SidenavPage,
+    IonMenu,
+    IonContent,
+    IonCol,
+    IonGrid,
+    IonRow,
+    IonModal,
+    IonButton,
+    IonIcon,
+    IonCard,
+    IonThumbnail,
+    IonCardTitle,
+    IonLabel,
+    IonHeader,
+    IonToolbar,
+    IonButtons,
+    IonTitle,
+    IonList,
+    IonItem,
+  ],
 })
-export class Tab1Page {
+export class Tab1Page implements OnInit {
+  serverUrl = environment.baseUrl.replace('/api', '');
+  selectedCategoryId: number = 0; // 0 मतलब 'All'
+
+  categories: any[] = [];
+  allProducts: any[] = [];
+  filteredProducts: any[] = [];
+
+  selectedProduct: any = null;
+  isProductModalOpen = false;
   searchText = '';
-  selectedCategory:any = 'All';
-  cropTitle = 'All Recently Crops';
 
-  
-  categories = [
-    { name: 'All', icon: 'grid-outline' },
-    { name: 'Vegetables', icon: 'leaf-outline' },
-    { name: 'Fruits', icon: 'nutrition-outline' },
-    { name: 'Grains', icon: 'flower-outline' },
-    { name: 'Tomato', image: 'assets/favicon.png'},
-    { name: 'Potato', image: 'assets/favicon.png'},
-    { name: 'Onion', image: 'assets/favicon.png'},
-    { name: 'Cauliflower', image: 'assets/favicon.png'},
-    { name: 'Brinjal', image: 'assets/favicon.png'},
-    { name: 'Muli', image: 'assets/favicon.png'},
-    { name: 'Cabbage', image: 'assets/favicon.png'},
-    { name: 'Better guide', image: 'assets/favicon.png'},
-    { name: 'Fruits', image: 'assets/favicon.png'},
-  ];
+  constructor(
+    private crud: Crud,
+    private router: Router,
+    private cdr: ChangeDetectorRef,
+  ) {
+    addIcons({ arrowBackOutline, locationOutline, gridOutline, personOutline, chatbubbleEllipsesOutline });
+  }
 
-  products:any = [
-    {
-      id: 1,
-      name: 'Tomatoes',
-      hindiName: 'टमाटर',
-      price: 28,
-      unit: 'kg',
-      location: 'Nashik, Maharashtra',
-      stock: 500,
-      image: '/assets/img/tomato.jpg',
-      category: 'Vegetables'
-    },
-    {
-      id: 2,
-      name: 'Potatoes',
-      hindiName: 'आलू',
-      price: 22,
-      unit: 'kg',
-      location: 'Agra, UP',
-      stock: 1200,
-      image: '/assets/img/potato.jpg',
-      category: 'Vegetables'
-    },
-    {
-      id: 3,
-      name: 'Onions',
-      hindiName: 'प्याज',
-      price: 35,
-      unit: 'kg',
-      location: 'Pune, MH',
-      stock: 800,
-      image: '/assets/img/onion.jpg',
-      category: 'Vegetables'
-    },
-    {
-      id: 4,
-      name: 'Green Chillies',
-      hindiName: 'हरी मिर्च',
-      price: 55,
-      unit: 'kg',
-      location: 'Jaipur, RJ',
-      stock: 250,
-      image: '/assets/img/chili.jpg',
-      category: 'Vegetables'
-    },
-    {
-      id: 5,
-      name: 'Cauliflower',
-      hindiName: 'फूलगोभी',
-      price: 42,
-      unit: 'kg',
-      location: 'Sonipat, HR',
-      stock: 400,
-      image: 'assets/img/califlower.jpg',
-      category: 'Vegetables'
+  ngOnInit() {
+    this.loadCategories();
+    this.loadLocalProducts();
+    this.crud.searchQuery$.subscribe((query) => {
+      this.applyFilters(query);
+    });
+  }
+
+  // लॉग-इन यूज़र की प्रोफाइल अपडेट होने पर ताज़ा डेटा लाना
+  ionViewWillEnter() {
+    this.loadLocalProducts();
+  }
+
+  loadCategories() {
+    this.crud.getCatalog().subscribe((res: any) => {
+      if (res.success) {
+        this.categories = [{ catId: 0, name: 'All', image: '/assets/img/masala.jpg' }, ...(res.categories || [])];
+      }
+    });
+  }
+
+  loadLocalProducts() {
+    const user = JSON.parse(localStorage.getItem('user') || '{}');
+    this.crud.getOrders({ location: user.district || '' }).subscribe((res: any) => {
+      this.allProducts = res.data || [];
+      this.selectCategory(this.selectedCategoryId);
+      this.cdr.detectChanges();
+    });
+  }
+
+  selectCategory(catId: number) {
+    this.selectedCategoryId = catId;
+    this.applyFilters(this.searchText);
+    if (catId === 0) {
+      this.filteredProducts = this.allProducts;
+    } else {
+      this.filteredProducts = this.allProducts.filter((item: any) => Number(item.catId) === Number(catId));
     }
-  ];
-
-  constructor() {
-    addIcons({ arrowBackOutline, locationOutline, leafOutline, nutritionOutline, flowerOutline });
   }
 
-  selectCategory(category: string) {
-    this.selectedCategory = category;
+  getProductImage(item: any): string {
+    if (item?.files && item.files.length > 0) {
+      return this.serverUrl + item.files[0].url;
+    }
+    return item?.productImage || '/assets/img/tomato.jpg';
   }
 
+  openProductModal(product: any) {
+    this.selectedProduct = product;
+    this.isProductModalOpen = true;
+  }
 
-selectedProduct: any = null;
+  closeProductModal() {
+    this.isProductModalOpen = false;
+    this.selectedProduct = null;
+  }
 
-isProductModalOpen = false;
+  contactSeller(product: any) {
+    this.closeProductModal();
+    this.router.navigate(['/myApp/sellers'], {
+      queryParams: { receiverId: product.userId, receiverName: product.userName, productName: product.productName },
+    });
+  }
 
-openProductModal(product: any) {
-  this.selectedProduct = product;
-  this.isProductModalOpen = true;
+  applyFilters(query: string) {
+  this.searchText = query;
+  this.filteredProducts = this.allProducts.filter((item: any) => {
+    const matchesCat = this.selectedCategoryId === 0 || Number(item.catId) === Number(this.selectedCategoryId);
+    const matchesSearch = !query ||
+      item.productName?.toLowerCase().includes(query) ||
+      item.hindiName?.toLowerCase().includes(query) ||
+      item.userName?.toLowerCase().includes(query) ||
+      item.location?.toLowerCase().includes(query);
+    return matchesCat && matchesSearch;
+  });
+  this.cdr.detectChanges();
 }
-
-closeProductModal() {
-  this.isProductModalOpen = false;
-  this.selectedProduct = null;
-}
-
-
 }

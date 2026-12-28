@@ -1,7 +1,6 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { IonSearchbar, IonToolbar } from '@ionic/angular';
-
-
+import { Crud } from '../../shared/services/crud';
 
 @Component({
   selector: 'app-search',
@@ -9,8 +8,11 @@ import { IonSearchbar, IonToolbar } from '@ionic/angular';
   styleUrls: ['./search.page.scss'],
   imports: [IonSearchbar, IonToolbar],
 })
-export class SearchPage implements OnInit {
-  constructor() {}
+export class SearchPage {
+  constructor(private crud: Crud) {}
 
-  ngOnInit() {}
+  onSearchChange(event: any) {
+    const val = event.detail.value || '';
+    this.crud.setSearchQuery(val);
+  }
 }

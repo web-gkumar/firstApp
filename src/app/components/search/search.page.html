@@ -1,3 +1,5 @@
 <ion-toolbar color="secondary">
-  <ion-searchbar placeholder="Search vegetables, crops... / सब्जियां, फसलें खोजें..."></ion-searchbar>
+  <ion-searchbar placeholder="Search vegetables, crops... / सब्जियां, फसलें" [debounce]="250" (ionInput)="onSearchChange($event)" (ionClear)="onSearchChange({ detail: { value: '' } })"></ion-searchbar>
 </ion-toolbar>
+
+

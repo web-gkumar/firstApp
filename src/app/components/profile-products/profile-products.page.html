@@ -1,60 +1,129 @@
-<ion-list>
-  <ion-button class="ion-margin" fill="outline" expand="block" id="addProduct">+ All Products</ion-button>
-  @for (item of AllProducts; track item){
-  <ion-item-sliding >
+<ion-list style="padding:0;">
+  <ion-button class="ion-margin" fill="outline" expand="block" (click)="addProduct()">+ Add Product</ion-button>
+
+  @for (item of AllProducts; track item._id) {
+  <ion-item-sliding>
     <ion-item [button]="true" [class]="item.purpose">
-      <ion-thumbnail slot="start"><img alt="img" src="https://ionicframework.com/docs/img/demos/thumbnail.svg"/></ion-thumbnail>
+      <ion-thumbnail slot="start">
+        <img alt="img" [src]="getProductImage(item)" style="object-fit: cover; border-radius: 6px;" />
+      </ion-thumbnail>
       <div class="card-content">
-        <ion-label class="productname">{{ item.productName }} @if(item.price){- <small>₹ {{ item.price}} / kg</small>}</ion-label>
-        @if(item.updatedAt){<ion-label class="createdDate">Created Date: {{ item.updatedAt | date:'dd/MM/yy' }}</ion-label>}
-        @if(item.purpose == 'buy'){<ion-label class="stock">Buy: {{ item.quantity}} Quantal</ion-label>}
-        @if(item.purpose == 'sell'){<ion-label class="stock">Sell: {{ item.quantity}} Quantal</ion-label>}
+        <ion-label class="productname">
+          {{ item.productName }} @if(item.hindiName){({{ item.hindiName }})}
+          @if(item.price){ - <small>₹ {{ item.price }} / {{ item.unit || 'kg' }}</small> }
+        </ion-label>
+        @if(item.updatedAt){
+          <ion-label class="createdDate">Date: {{ item.updatedAt | date:'dd/MM/yy' }}</ion-label>
+        }
+        @if(item.purpose == 'buy'){
+          <ion-label class="stock" color="primary">Buy: {{ item.quantity }}</ion-label>
+        }
+        @if(item.purpose == 'sell'){
+          <ion-label class="stock" color="success">Sell: {{ item.quantity }}</ion-label>
+        }
       </div>
     </ion-item>
+
     <ion-item-options slot="end">
       <ion-item-option color="danger" (click)="deleteProduct(item)"><ion-icon name="trash-outline"></ion-icon></ion-item-option>
       <ion-item-option color="warning" (click)="editProduct(item)"><ion-icon name="create-outline"></ion-icon></ion-item-option>
     </ion-item-options>
   </ion-item-sliding>
-  }@empty {
+  } @empty {
+    @if (isLoading) {
       @for (item of [1,2,3]; track item) {
         <app-loader></app-loader>
       }
+    } @else {
+      <p class="ion-text-center ion-padding">अभी तक आपने कोई प्रोडक्ट लिस्ट नहीं किया है।</p>
+    }
   }
-  
 </ion-list>
 
-
-
-
-
-<ion-modal #productModal trigger="addProduct" (willDismiss)="onWillDismiss($event)">
+<!-- ADD / EDIT PRODUCT MODAL -->
+<ion-modal #productModal (willDismiss)="onWillDismiss($event)">
   <ng-template>
     <ion-header>
       <ion-toolbar color="secondary">
-        <ion-buttons slot="start"><ion-button (click)="cancel(productModal)"><ion-icon name="arrow-back-outline"></ion-icon></ion-button></ion-buttons>
-        <ion-title>Add Products</ion-title>
+        <ion-buttons slot="start">
+          <ion-button (click)="cancel(productModal)"><ion-icon name="arrow-back-outline"></ion-icon></ion-button>
+        </ion-buttons>
+        <ion-title>{{ isEditMode ? 'Update Product' : 'Add Product' }}</ion-title>
       </ion-toolbar>
     </ion-header>
 
     <ion-content class="ion-padding">
       <form [formGroup]="createProduct" (ngSubmit)="submitProduct()">
-        <ion-item><ion-input type="text" formControlName="productName" placeholder="Product Name"></ion-input></ion-item>
-        <ion-item><ion-input type="text" formControlName="price" placeholder="Price Range"></ion-input></ion-item>
-        <ion-item><ion-input type="text" formControlName="location" placeholder="Locations"></ion-input></ion-item>
-        <ion-item><ion-input type="text" formControlName="quantity" placeholder="Total Quantity"></ion-input></ion-item>
+
+        <!-- 1. Category Dropdown -->
         <ion-item>
-          <ion-select formControlName="purpose">
-            <ion-select-option value="buy">Buy</ion-select-option>
-            <ion-select-option value="sell">Sell</ion-select-option>
+          <ion-select label="Category" labelPlacement="floating" formControlName="catId" (ionChange)="onCategoryChange($event)">
+            @for (cat of categories; track cat.catId) {
+              <ion-select-option [value]="cat.catId">{{ cat.name }} ({{ cat.hindiName }})</ion-select-option>
+            }
           </ion-select>
         </ion-item>
-        <ion-item><span>Delivery Date</span><ion-input type="date" formControlName="deliveryDate"></ion-input></ion-item>
-        <ion-item><span>Product Image</span><ion-input type="file" formControlName="files"></ion-input></ion-item>
+
+        <!-- 2. Product Dropdown -->
+        <ion-item>
+          <ion-select label="Select Product" labelPlacement="floating" formControlName="prodId" [disabled]="!filteredMasterProducts.length">
+            @for (prod of filteredMasterProducts; track prod.prodId) {
+              <ion-select-option [value]="prod.prodId">{{ prod.name }} ({{ prod.hindiName }})</ion-select-option>
+            }
+          </ion-select>
+        </ion-item>
+
+        <!-- 3. Buy या Sell -->
+        <ion-item>
+          <ion-select label="Purpose (Buy / Sell)" labelPlacement="floating" formControlName="purpose">
+            <ion-select-option value="sell">Sell (बेचना है)</ion-select-option>
+            <ion-select-option value="buy">Buy (खरीदना है)</ion-select-option>
+          </ion-select>
+        </ion-item>
+
+        <!-- 4. Price & Unit -->
+        <ion-item>
+          <ion-input type="number" label="Price (₹)" labelPlacement="floating" formControlName="price" placeholder="जैसे: 120"></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-select label="Unit" labelPlacement="floating" formControlName="unit">
+            <ion-select-option value="kg">Per Kg (किलो)</ion-select-option>
+            <ion-select-option value="quintal">Per Quintal (क्विंटल)</ion-select-option>
+            <ion-select-option value="liter">Per Liter (लीटर)</ion-select-option>
+          </ion-select>
+        </ion-item>
+
+        <!-- 5. Quantity -->
+        <ion-item>
+          <ion-input type="text" label="Total Quantity" labelPlacement="floating" formControlName="quantity" placeholder="जैसे: 50 kg या 10 Quintal"></ion-input>
+        </ion-item>
+
+        <!-- 6. Location -->
+        <ion-item>
+          <ion-input type="text" label="Location (Village / District)" labelPlacement="floating" formControlName="location"></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-input type="date" label="Delivery / Available Date" labelPlacement="stacked" formControlName="deliveryDate"></ion-input>
+        </ion-item>
+
+        <!-- 7. Product Real Image Upload -->
+        <ion-item>
+          <ion-label position="stacked">Product Photo (Optional)</ion-label>
+          <input type="file" accept="image/*" (change)="onFileSelected($event)" style="margin-top: 8px; padding-bottom: 8px;" />
+        </ion-item>
+
         @if (imagePreview) {
-        <ion-item><img [src]="imagePreview" alt="Product preview" style="width:100px;height:100px;object-fit:cover" /></ion-item>
+          <ion-item lines="none">
+            <img [src]="imagePreview" alt="Product preview" style="width:120px; height:120px; object-fit:cover; border-radius:8px; margin: 8px 0;" />
+          </ion-item>
         }
-        <ion-button expand="block" type="submit" class="ion-margin-top" [disabled]="createProduct.invalid || isSubmitting">{{ isEditMode ? 'Update Product' : '+ Add Product' }}</ion-button>
+
+        <ion-button expand="block" type="submit" class="ion-margin-top" [disabled]="createProduct.invalid || isSubmitting">
+          {{ isSubmitting ? 'Saving...' : (isEditMode ? 'Update Product' : '+ Save Product') }}
+        </ion-button>
+
       </form>
     </ion-content>
   </ng-template>

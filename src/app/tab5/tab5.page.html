@@ -4,32 +4,34 @@
   <app-header></app-header>
   <ion-content [fullscreen]="true">
     @if (!tokenId) {
-    <ion-button expand="block" (click)="googleLogin()" class="ion-margin ion-padding">
-      <ion-icon name="logo-google" slot="start"></ion-icon>Login with Google
-    </ion-button>
-    }@else {
-    <ion-item color="secondary">
-       <ion-avatar><img [src]="userData?.profileImage" alt="Google Profile" referrerpolicy="no-referrer" (error)="onImageError($event)"/>
-        <button class="camera-btn" id="profileModel"><ion-icon name="create-outline"></ion-icon></button>
-      </ion-avatar>
-      <div class="ion-text-wrap">
-        <h2 class="ion-no-margin">{{ userData?.name }}</h2>
-        <ion-label class="ion-display-block">{{ userData?.village}} {{ userData?.district }} {{ userData?.state }} {{userData?.pincode }}</ion-label>
-        <ion-label class="ion-display-block">Phone- {{ userData?.mobile ? userData?.mobile : '+91 XXXXXXXXXX' }}</ion-label>
-        <ion-label class="ion-display-block ion-padding-bottom">Email- {{ userData?.email }}</ion-label>
+      <div class="ion-padding ion-text-center" style="margin-top: 20%;">
+        <h2>AgroMart में आपका स्वागत है</h2>
+        <p>अपने प्रोडक्ट्स खरीदने और बेचने के लिए लॉग-इन करें</p>
+        <ion-button expand="block" (click)="googleLogin()" class="ion-margin-top">
+          <ion-icon name="logo-google" slot="start"></ion-icon> Login with Google
+        </ion-button>
       </div>
-    </ion-item>
-
-    <app-profile-products></app-profile-products>
+    } @else {
+      <!-- User Profile Card -->
+      <ion-item color="secondary" lines="none">
+        <ion-avatar slot="start"><img [src]="userData?.profileImage" alt="Profile" referrerpolicy="no-referrer" (error)="onImageError($event)" /></ion-avatar>
+        <div class="ion-text-wrap">
+          <h4 style="margin-bottom:5px;"><strong>{{ userData?.name }}</strong></h4>
+          <ion-label class="ion-display-block">{{ userData?.village || 'गाँव सेट करें' }}, {{ userData?.district || 'ज़िला' }} {{ userData?.pincode ? '- ' + userData?.pincode : '' }}</ion-label>
+          <ion-label class="ion-display-block">Phone: {{ userData?.mobile || '+91 XXXXXXXXXX' }}</ion-label>
+          <ion-label class="ion-display-block">Email: {{ userData?.email }}</ion-label>
+          <ion-buttons class="ion-padding" style="padding-left:0;">
+            <ion-button color="warning" (click)="openProfileModal()" title="Edit Profile"><ion-icon name="create-outline"></ion-icon> Edit Profile</ion-button>
+            <ion-button color="danger" (click)="logout()" title="Logout"><ion-icon name="log-out-outline"></ion-icon> Log Out</ion-button>
+          </ion-buttons>
+        </div>
+      </ion-item>
+      <app-profile-products></app-profile-products>
     }
   </ion-content>
 
 
-
-
-
-
-  <ion-modal #profileModal trigger="profileModel" (willDismiss)="onWillDismiss($event)">
+  <ion-modal #profileModal (willDismiss)="onWillDismiss($event)">
     <ng-template>
       <ion-header>
         <ion-toolbar color="secondary">
@@ -37,22 +39,20 @@
           <ion-title>Update Profile</ion-title>
         </ion-toolbar>
       </ion-header>
-
       <ion-content class="ion-padding">
         <form [formGroup]="profileForm" (ngSubmit)="updateProfile()">
           <ion-list>
-            <ion-item><ion-input type="tel" maxlength="10" formControlName="mobile" placeholder="Mobile number"></ion-input></ion-item>
-            <ion-item><ion-input formControlName="country" placeholder="Country Name"> </ion-input></ion-item>
-            <ion-item><ion-input formControlName="state" placeholder="State Name"></ion-input></ion-item>
-            <ion-item><ion-input formControlName="district" placeholder="District Name"></ion-input></ion-item>
-            <ion-item><ion-input formControlName="village" placeholder="Village Name"></ion-input></ion-item>
-            <ion-item><ion-textarea formControlName="address" placeholder="Full address"></ion-textarea></ion-item>
-            <ion-item><ion-input type="text" maxlength="6" formControlName="pincode" placeholder="Pincode"></ion-input></ion-item>
+            <ion-item><ion-input type="tel" maxlength="10" formControlName="mobile" placeholder="Mobile Number"></ion-input></ion-item>
+            <ion-item><ion-input formControlName="village" placeholder="Village"></ion-input></ion-item>
+            <ion-item><ion-input formControlName="district" placeholder="District"></ion-input></ion-item>
+            <ion-item><ion-input formControlName="state" placeholder="State"></ion-input></ion-item>
+            <ion-item><ion-input maxlength="6" formControlName="pincode" placeholder="Pincode"></ion-input></ion-item>
+            <ion-item><ion-textarea formControlName="address" placeholder="Full Address"></ion-textarea></ion-item>
+            <ion-item><ion-input formControlName="country" placeholder="Country"></ion-input></ion-item>
           </ion-list>
-          <ion-button expand="block" type="submit" class="ion-margin-top" [disabled]="profileForm.invalid || isUpdating">{{ isUpdating ? 'Updating...' : 'Update Profile' }}</ion-button>
+          <ion-button expand="block" type="submit" class="ion-margin-top" [disabled]="profileForm.invalid || isUpdating">{{ isUpdating ? 'Updating...' : 'Save Profile' }}</ion-button>
         </form>
       </ion-content>
     </ng-template>
   </ion-modal>
-
 </div>

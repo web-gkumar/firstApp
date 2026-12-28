@@ -3,54 +3,87 @@
 <div class="ion-page" id="main-content">
   <app-header></app-header>
   <app-search></app-search>
-  <ion-content class="ion-padding-top">
-    
-    <ion-grid>
-      <ion-row>
-        @for (item of categories; track item){
-          <ion-col size="6" size-sm="3" size-md="2" size-lg="2">
-          <ion-card [class.active]="selectedCategory === item._id" (click)="selectCategory(item._id)">
-            <ion-avatar><img [src]="item.image" /></ion-avatar>
-            <ion-card-title>{{ item.name }}</ion-card-title>
-          </ion-card>
-        </ion-col>
+
+  <ion-content [scrollY]="false">
+    @if (selectedCategory) {
+    <div class="split-container">
+      <!-- Left Sidebar -->
+      <div class="left-sidebar">
+        @for (cat of categories; track cat.catId) {
+          <div class="sidebar-item" [class.active]="selectedCategory.catId === cat.catId" (click)="selectCategory(cat)">
+            @if (selectedCategory.catId === cat.catId) {<div class="active-indicator"></div>}
+            <div class="img-circle"><img [src]="cat.image" [alt]="cat.name" /></div>
+            <span class="cat-label">{{ cat.name }}</span>
+          </div>
         }
-      </ion-row>
-    </ion-grid>
+      </div>
 
+      <!-- Right Content Area -->
+      <div class="right-content">
+        <div class="content-header">
+          <div>
+            <h3>{{ selectedCategory.name }}</h3>
+            <p>{{ selectedCategory.hindiName }}</p>
+          </div>
+          <div class="item-count">
+            <span>{{ filteredSubCategories.length }} Items</span>
+            <small>All {{ selectedCategory.name }}</small>
+          </div>
+        </div>
 
-
-
-
-
-
-
-
-<div class="product-list">
-
-  @for (product of filteredProducts; track product._id) {
-
-    <div class="product-card">
-
-      <img [src]="product.image" />
-
-      <h3>{{ product.name }}</h3>
-
+        <div class="sub-grid">
+          @for (sub of filteredSubCategories; track sub.prodId) {
+            <div class="sub-card" (click)="openSubCategory(sub)">
+              <div class="sub-img-box"><img [src]="sub.image" [alt]="sub.name" /></div>
+              <h4>{{ sub.name }}</h4>
+              <p>{{ sub.hindiName }}</p>
+              <ion-icon name="arrow-forward-outline" class="card-arrow"></ion-icon>
+            </div>
+          }
+        </div>
+      </div>
     </div>
+    }
 
-  } @empty {
+    <!-- सभी यूज़र्स के रेट्स दिखाने वाला Modal -->
+    <ion-modal [isOpen]="isRatesModalOpen" (didDismiss)="isRatesModalOpen = false">
+      <ng-template>
+        <ion-header>
+          <ion-toolbar color="secondary">
+            <ion-buttons slot="start">
+              <ion-button (click)="isRatesModalOpen = false"><ion-icon name="arrow-back-outline"></ion-icon></ion-button>
+            </ion-buttons>
+            <ion-title>{{ selectedSubProduct?.name }} ({{ selectedSubProduct?.hindiName }})</ion-title>
+          </ion-toolbar>
+        </ion-header>
 
-    <p>No products available</p>
-
-  }
-
-</div>
-
-
-
-
-
-
-
+        <ion-content class="ion-padding">
+          <ion-list>
+            @for (item of userRatesList; track item._id) {
+              <ion-item>
+                <ion-thumbnail slot="start">
+                  <img [src]="getProductImage(item)" style="border-radius: 6px; object-fit: cover;" />
+                </ion-thumbnail>
+                <ion-label>
+                  <h2>
+                    <strong>{{ item.userName }}</strong>
+                    <ion-badge [color]="item.purpose === 'sell' ? 'success' : 'primary'" style="margin-left: 6px;">
+                      {{ item.purpose }}
+                    </ion-badge>
+                  </h2>
+                  <h3>₹{{ item.price }} / {{ item.unit || 'kg' }} — Qty: {{ item.quantity }}</h3>
+                  <p><ion-icon name="location-outline"></ion-icon> {{ item.location }}</p>
+                </ion-label>
+                <ion-button slot="end" color="success" (click)="chatWithUser(item)">
+                  <ion-icon name="chatbubble-ellipses-outline" slot="start"></ion-icon> Chat
+                </ion-button>
+              </ion-item>
+            } @empty {
+              <p class="ion-text-center ion-padding">आपके क्षेत्र में अभी इस आइटम का कोई रेट उपलब्ध नहीं है।</p>
+            }
+          </ion-list>
+        </ion-content>
+      </ng-template>
+    </ion-modal>
   </ion-content>
 </div>

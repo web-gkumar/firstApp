@@ -6,62 +6,65 @@
   <ion-content>
     <div class="catlist">
       <div class="catitem">
-        @for(category of categories; track category;){
-          <ion-button class="catbtn" fill="outline" [class.active]="selectedCategory === category.name" (click)="selectCategory(category.name)"><ion-icon [name]="category.icon"></ion-icon> {{ category.name }}</ion-button>
+        @for (category of categories; track category.catId) {
+          <ion-button class="catbtn" fill="outline" [class.active]="selectedCategoryId === category.catId" (click)="selectCategory(category.catId)">
+            {{ category.name }}
+          </ion-button>
         }
       </div>
     </div>
 
     <ion-grid>
       <ion-row>
-        @for(product of products; track product;){
+        @for (product of filteredProducts; track product._id) {
         <ion-col size="6" size-md="4" size-lg="2">
           <ion-card (click)="openProductModal(product)">
-            <ion-thumbnail><img [src]="product.image" /></ion-thumbnail>
+            <ion-thumbnail style="width: 100%; height: 120px;">
+              <img [src]="getProductImage(product)" style="width: 100%; height: 100%; object-fit: cover;" />
+            </ion-thumbnail>
             <div class="carditem">
-              <ion-card-title>{{ product.name }} <small>({{ product.hindiName }})- ₹{{ product.price }}/{{ product.unit }}</small> </ion-card-title>
+              <ion-card-title>{{ product.productName }} <small>({{ product.hindiName }}) - ₹{{ product.price }}/{{ product.unit || 'kg' }}</small></ion-card-title>
+              <ion-label class="ion-display-block"><ion-icon name="person-outline"></ion-icon> {{ product.userName }}</ion-label>
               <ion-label class="ion-display-block"><ion-icon name="location-outline"></ion-icon> {{ product.location }}</ion-label>
-              <ion-label class="ion-display-block">Available: {{ product.stock }}kg</ion-label>
+              <ion-label class="ion-display-block">Qty: {{ product.quantity }} ({{ product.purpose }})</ion-label>
             </div>
           </ion-card>
         </ion-col>
-      }
+        } @empty {
+          <ion-col size="12" class="ion-text-center ion-padding">
+            <p>आपके क्षेत्र में अभी कोई प्रोडक्ट उपलब्ध नहीं है।</p>
+          </ion-col>
+        }
       </ion-row>
     </ion-grid>
 
+    <!-- Product Details Modal -->
+    <ion-modal [isOpen]="isProductModalOpen" (didDismiss)="closeProductModal()">
+      <ng-template>
+        <ion-header>
+          <ion-toolbar color="secondary">
+            <ion-buttons slot="start"><ion-button (click)="closeProductModal()"><ion-icon name="arrow-back-outline"></ion-icon></ion-button></ion-buttons>
+            <ion-title>Product Details</ion-title>
+          </ion-toolbar>
+        </ion-header>
 
-
-
-
-
-<ion-modal [isOpen]="isProductModalOpen" (didDismiss)="closeProductModal()">
-  <ng-template>
-    <ion-header>
-      <ion-toolbar color="secondary">
-        <ion-buttons slot="start"><ion-button (click)="closeProductModal()"><ion-icon name="arrow-back-outline"></ion-icon></ion-button></ion-buttons>
-        <ion-title>Product Details</ion-title>
-      </ion-toolbar>
-    </ion-header>
-
-    <ion-content class="ion-padding">
-      @if(selectedProduct) {
-        <ion-thumbnail style="width:100%; height:200px;"><img [src]="selectedProduct.image" style="width:100%; height:100%; object-fit:cover;"/></ion-thumbnail>
-        <h2> {{ selectedProduct.name }} ({{ selectedProduct.hindiName }})</h2>
-        <h3>₹{{ selectedProduct.price }}/{{ selectedProduct.unit }}</h3>
-        <ion-list>
-          <ion-item><ion-label><h3>Location</h3><p>{{ selectedProduct.location }}</p></ion-label></ion-item>
-          <ion-item><ion-label><h3>Available Stock</h3><p>{{ selectedProduct.stock }} kg</p></ion-label></ion-item>
-          <ion-item><ion-label><h3>Product Name</h3><p>{{ selectedProduct.name }}</p></ion-label></ion-item>
-        </ion-list>
-        <ion-button expand="block">Contact Seller</ion-button>
-      }
-    </ion-content>
-  </ng-template>
-</ion-modal>
-
-
-
-
-
+        <ion-content class="ion-padding">
+          @if (selectedProduct) {
+            <img [src]="getProductImage(selectedProduct)" style="width:100%; height:220px; object-fit:cover; border-radius:10px;"/>
+            <h2>{{ selectedProduct.productName }} ({{ selectedProduct.hindiName }})</h2>
+            <h3>₹{{ selectedProduct.price }} / {{ selectedProduct.unit || 'kg' }}</h3>
+            <ion-list>
+              <ion-item><ion-label><h3>Seller / Buyer Name</h3><p>{{ selectedProduct.userName }}</p></ion-label></ion-item>
+              <ion-item><ion-label><h3>Purpose</h3><p>{{ selectedProduct.purpose }}</p></ion-label></ion-item>
+              <ion-item><ion-label><h3>Location</h3><p>{{ selectedProduct.location }}</p></ion-label></ion-item>
+              <ion-item><ion-label><h3>Quantity</h3><p>{{ selectedProduct.quantity }}</p></ion-label></ion-item>
+            </ion-list>
+            <ion-button expand="block" color="success" (click)="contactSeller(selectedProduct)">
+              <ion-icon name="chatbubble-ellipses-outline" slot="start"></ion-icon> Contact & Chat
+            </ion-button>
+          }
+        </ion-content>
+      </ng-template>
+    </ion-modal>
   </ion-content>
 </div>
